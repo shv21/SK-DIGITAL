@@ -6,6 +6,7 @@ import { startServer } from './index.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ENQUIRIES_FILE = path.join(__dirname, 'data', 'enquiries.json');
+const SUBSCRIBERS_FILE = path.join(__dirname, 'data', 'subscribers.json');
 
 async function runTests() {
   const server = startServer(0);
@@ -77,7 +78,27 @@ async function runTests() {
     const filtered = saved.filter((item) => item.id !== okJson.enquiryId);
     await fs.writeFile(ENQUIRIES_FILE, JSON.stringify(filtered, null, 2), 'utf8');
 
-    console.log('All contact API tests passed (health, validation, honeypot, submit, duplicate guard).');
+    // 6. Newsletter subscription validation & success
+    const badNewsRes = await fetch(`${baseUrl}/api/newsletter`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'not-an-email' }),
+    });
+    assert.equal(badNewsRes.status, 400);
+
+    const testSubEmail = `sub.${uniqueSuffix}@example.com`;
+    const okNewsRes = await fetch(`${baseUrl}/api/newsletter`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: testSubEmail }),
+    });
+    assert.equal(okNewsRes.status, 201);
+
+    const subs = JSON.parse(await fs.readFile(SUBSCRIBERS_FILE, 'utf8'));
+    const filteredSubs = subs.filter((item) => item.email !== testSubEmail);
+    await fs.writeFile(SUBSCRIBERS_FILE, JSON.stringify(filteredSubs, null, 2), 'utf8');
+
+    console.log('All contact & newsletter API tests passed.');
   } finally {
     server.close();
   }

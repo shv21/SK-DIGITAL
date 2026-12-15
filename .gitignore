@@ -2,4 +2,6 @@ node_modules
 dist
 .env
 server/data/enquiries.json
+server/data/subscribers.json
+.playwright-mcp
 *.log

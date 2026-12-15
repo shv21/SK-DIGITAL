@@ -12,6 +12,7 @@ dotenv.config();
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(__dirname, 'data');
 const ENQUIRIES_FILE = path.join(DATA_DIR, 'enquiries.json');
+const SUBSCRIBERS_FILE = path.join(DATA_DIR, 'subscribers.json');
 const DIST_DIR = path.resolve(__dirname, '..', 'dist');
 
 const app = express();
@@ -110,6 +111,41 @@ async function sendNotificationEmail(enquiry) {
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+app.post('/api/newsletter', async (req, res) => {
+  try {
+    const email = sanitizeText(req.body?.email, 160).toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ message: 'Please enter a valid email address.' });
+    }
+
+    await fs.mkdir(DATA_DIR, { recursive: true });
+    let subscribers = [];
+    try {
+      const raw = await fs.readFile(SUBSCRIBERS_FILE, 'utf8');
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) subscribers = parsed;
+    } catch {
+      subscribers = [];
+    }
+
+    if (subscribers.some((s) => s.email === email)) {
+      return res.status(200).json({ message: 'You are already subscribed to SK Digital updates.' });
+    }
+
+    subscribers.push({
+      id: crypto.randomUUID(),
+      email,
+      subscribedAt: new Date().toISOString(),
+    });
+    await fs.writeFile(SUBSCRIBERS_FILE, JSON.stringify(subscribers, null, 2), 'utf8');
+
+    return res.status(201).json({ message: 'Subscribed! Thank you for staying connected.' });
+  } catch (error) {
+    console.error('Newsletter subscription error:', error);
+    return res.status(500).json({ message: 'Unable to subscribe right now. Please try again.' });
+  }
 });
 
 app.post('/api/contact', async (req, res) => {

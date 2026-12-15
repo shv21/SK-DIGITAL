@@ -19,9 +19,9 @@ const MINI_PROCESS = [
 const CATEGORY_MAP = {
   Websites: 'Websites',
   Applications: 'Applications',
-  SEO: 'Digital Experiences',
-  'Digital Marketing': 'Marketing',
-  'Social Media': 'Marketing',
+  SEO: 'Creative Projects',
+  'Digital Marketing': 'Digital Marketing',
+  'Social Media': 'Digital Marketing',
 };
 
 export default function ServiceDetailPage() {

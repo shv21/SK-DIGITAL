@@ -1,5 +1,6 @@
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 
@@ -23,12 +24,21 @@ function PageLoader() {
   );
 }
 
-export default function App() {
+function AnimatedRoutes() {
+  const location = useLocation();
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <BrowserRouter>
-      <Layout>
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={location.pathname}
+        initial={prefersReducedMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+        transition={{ duration: 0.22, ease: 'easeOut' }}
+      >
         <Suspense fallback={<PageLoader />}>
-          <Routes>
+          <Routes location={location}>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
@@ -48,6 +58,16 @@ export default function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Layout>
+        <AnimatedRoutes />
       </Layout>
     </BrowserRouter>
   );

@@ -1,53 +1,43 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { MapPin, MessageCircle, Phone, ArrowUpRight } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { BRAND_CONFIG } from '../config/brand';
-import { SERVICES } from '../data/services';
+
+const FOOTER_SERVICES = [
+  { title: 'Website Development', slug: 'website-development' },
+  { title: 'App Development', slug: 'app-development' },
+  { title: 'Digital Marketing', slug: 'digital-marketing' },
+  { title: 'SEO Services', slug: 'seo-services' },
+  { title: 'Google Ads', slug: 'google-ads' },
+  { title: 'Meta Ads', slug: 'meta-ads' },
+];
 
 export default function Footer() {
-  const featuredServices = SERVICES.slice(0, 6);
-
   return (
-    <footer className="bg-[#0B1730] text-slate-300 border-t border-white/10">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
-        {/* Top Editorial Row */}
-        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-12 lg:flex-row lg:items-end">
-          <div className="space-y-4">
+    <footer className="bg-[#0B1730] text-slate-300 border-t border-slate-800">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+          {/* Column 1: Logo, Description, Tagline */}
+          <div className="lg:col-span-4 space-y-4">
             <Link to="/" className="inline-block rounded-lg">
               <BrandLogo dark />
             </Link>
-            <p className="font-[var(--font-heading)] text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <p className="max-w-sm text-sm leading-relaxed text-slate-400">
+              Independent web development, mobile application, and digital marketing solutions
+              helping businesses across India build a stronger online presence.
+            </p>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#F59E0B]">
               {BRAND_CONFIG.tagline}
             </p>
           </div>
 
-          <Link
-            to="/contact"
-            className="group inline-flex w-fit items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0B1730] transition-colors hover:bg-[#F59E0B]"
-          >
-            Start a Project
-            <ArrowUpRight
-              className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-        </div>
-
-        {/* Columns */}
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-3 space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-              Navigation
-            </h2>
-            <ul className="space-y-2.5 text-sm">
+          {/* Column 2: Quick Links */}
+          <div className="lg:col-span-2">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-white">Company</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link to="/portfolio" className="hover:text-white transition-colors">
-                  Work
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="hover:text-white transition-colors">
-                  Services
+                <Link to="/" className="hover:text-white transition-colors">
+                  Home
                 </Link>
               </li>
               <li>
@@ -56,13 +46,13 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/insights" className="hover:text-white transition-colors">
-                  Insights
+                <Link to="/portfolio" className="hover:text-white transition-colors">
+                  Our Work
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="hover:text-white transition-colors">
-                  FAQ
+                <Link to="/insights" className="hover:text-white transition-colors">
+                  Insights
                 </Link>
               </li>
               <li>
@@ -73,12 +63,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-4 space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-              Services
-            </h2>
-            <ul className="grid grid-cols-1 gap-2.5 text-sm sm:grid-cols-2">
-              {featuredServices.map((service) => (
+          {/* Column 3: Services */}
+          <div className="lg:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-white">Services</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {FOOTER_SERVICES.map((service) => (
                 <li key={service.slug}>
                   <Link
                     to={`/services/${service.slug}`}
@@ -91,56 +80,64 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-5 space-y-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
-              Contact &amp; Location
+          {/* Column 4: Contact & Social */}
+          <div className="lg:col-span-3">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-white">
+              Get In Touch
             </h2>
-            <div className="space-y-2.5 text-sm">
-              <p>
+            <ul className="mt-4 space-y-3 text-sm">
+              <li>
                 <a
                   href={BRAND_CONFIG.phoneHref}
-                  className="text-white font-semibold hover:text-[#F59E0B] transition-colors"
+                  className="inline-flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors"
                 >
-                  {BRAND_CONFIG.phoneDisplay}
+                  <Phone className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+                  <span>{BRAND_CONFIG.phoneDisplay}</span>
                 </a>
-              </p>
-              <p>
+              </li>
+              <li>
                 <a
                   href={BRAND_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-blue-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2.5 text-slate-300 hover:text-white transition-colors"
                 >
-                  Chat on WhatsApp
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+                  <span>WhatsApp Enquiry</span>
                 </a>
-              </p>
-              <p className="text-slate-400">
-                {BRAND_CONFIG.location} — Serving {BRAND_CONFIG.serviceArea}
-              </p>
+              </li>
+              <li className="flex items-start gap-2.5 text-slate-400">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
+                <span>
+                  {BRAND_CONFIG.location}
+                  <span className="block text-xs text-slate-500">
+                    Serving {BRAND_CONFIG.serviceArea}
+                  </span>
+                </span>
+              </li>
+            </ul>
 
-              {BRAND_CONFIG.socialLinks.length > 0 && (
-                <div className="flex flex-wrap gap-4 pt-2">
-                  {BRAND_CONFIG.socialLinks.map((social) => (
-                    <a
-                      key={social.name}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-300 hover:text-white"
-                    >
-                      {social.name}
-                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              )}
-            </div>
+            {BRAND_CONFIG.socialLinks.length > 0 && (
+              <div className="mt-4 flex flex-wrap gap-3">
+                {BRAND_CONFIG.socialLinks.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-white"
+                  >
+                    {social.name}
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {BRAND_CONFIG.copyrightYear} {BRAND_CONFIG.legalBusinessName}. All rights reserved.
           </p>

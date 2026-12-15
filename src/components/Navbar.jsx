@@ -1,28 +1,21 @@
-import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { ChevronDown, Menu, X, ArrowRight } from 'lucide-react';
 import BrandLogo from './BrandLogo';
-import { BRAND_CONFIG } from '../config/brand';
-
-const NAV_ITEMS = [
-  { label: 'Work', to: '/portfolio' },
-  { label: 'Services', to: '/services' },
-  { label: 'About', to: '/about' },
-  { label: 'Insights', to: '/insights' },
-  { label: 'Contact', to: '/contact' },
-];
+import { SERVICES } from '../data/services';
+import ServiceIcon from './ServiceIcon';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const dropdownRef = useRef(null);
   const location = useLocation();
-  const prefersReducedMotion = useReducedMotion();
-
-  const isDarkHeroRoute = location.pathname === '/' && !scrolled;
+  const navigate = useNavigate();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -30,113 +23,170 @@ export default function Navbar() {
 
   useEffect(() => {
     setMobileOpen(false);
-  }, [location.pathname]);
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setServicesOpen(false);
+      }
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setServicesOpen(false);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
+  const handleTechnologiesClick = (e) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/#technologies');
+      setTimeout(() => {
+        document.getElementById('technologies')?.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+    } else {
+      document.getElementById('technologies')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const navLinkClass = ({ isActive }) =>
+    `px-2.5 py-2 text-sm font-medium rounded-md transition-colors ${
+      isActive ? 'text-[#2563EB]' : 'text-[#172033] hover:text-[#2563EB]'
+    }`;
+
   return (
-    <>
-      {/* Minimal Announcement Bar */}
-      <div className="bg-[#0B1730] text-slate-300 border-b border-white/10">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 text-[11px] font-medium tracking-wide sm:px-8 lg:px-10 sm:text-xs">
-          <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
-            <span>Digital experiences for ambitious businesses.</span>
-          </span>
-          <Link
-            to="/contact"
-            className="hidden sm:inline-flex items-center gap-1 font-semibold text-white hover:text-[#F59E0B] transition-colors"
+    <header
+      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-200 ${
+        scrolled ? 'border-b border-slate-200 shadow-sm' : 'border-b border-slate-100'
+      }`}
+    >
+      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="shrink-0 rounded-lg" aria-label="SK Digital Technologies Home">
+          <BrandLogo />
+        </Link>
+
+        {/* Enterprise Desktop Navigation */}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+          <NavLink to="/" end className={navLinkClass}>
+            Home
+          </NavLink>
+
+          <div
+            ref={dropdownRef}
+            className="relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
           >
-            <span>Start a Project</span>
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-
-      {/* Sticky Context-Aware Header */}
-      <header
-        className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-          isDarkHeroRoute
-            ? 'bg-[#0B1730]/95 text-white border-b border-white/10 backdrop-blur-md'
-            : scrolled
-              ? 'bg-white/95 text-[#0B1730] border-b border-slate-200/80 shadow-sm backdrop-blur-md'
-              : 'bg-white text-[#0B1730] border-b border-slate-100'
-        }`}
-      >
-        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:px-10">
-          <Link to="/" className="shrink-0 rounded-lg" aria-label="SK Digital Technologies Home">
-            <BrandLogo dark={isDarkHeroRoute} />
-          </Link>
-
-          {/* Minimal Instrument-Style Desktop Navigation */}
-          <div className="hidden items-center gap-8 lg:flex">
-            <nav className="flex items-center gap-7" aria-label="Primary">
-              {NAV_ITEMS.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `relative py-1 text-sm font-medium tracking-tight transition-colors ${
-                      isDarkHeroRoute
-                        ? isActive
-                          ? 'text-white'
-                          : 'text-slate-300 hover:text-white'
-                        : isActive
-                          ? 'text-[#2563EB]'
-                          : 'text-[#172033] hover:text-[#2563EB]'
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span
-                          className={`absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full ${
-                            isDarkHeroRoute ? 'bg-[#F59E0B]' : 'bg-[#2563EB]'
-                          }`}
-                        />
-                      )}
-                    </>
-                  )}
-                </NavLink>
-              ))}
-            </nav>
-
-            <Link
-              to="/contact"
-              className={`group inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
-                isDarkHeroRoute
-                  ? 'bg-white text-[#0B1730] hover:bg-[#F59E0B] hover:text-[#0B1730]'
-                  : 'bg-[#0B1730] text-white hover:bg-[#2563EB]'
+            <button
+              type="button"
+              aria-expanded={servicesOpen}
+              aria-controls="desktop-services-menu"
+              onClick={() => setServicesOpen((prev) => !prev)}
+              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-2 text-sm font-medium transition-colors ${
+                location.pathname.startsWith('/services')
+                  ? 'text-[#2563EB]'
+                  : 'text-[#172033] hover:text-[#2563EB]'
               }`}
             >
-              <span>Start a Project</span>
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              <span>Services</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  servicesOpen ? 'rotate-180' : ''
+                }`}
                 aria-hidden="true"
               />
-            </Link>
+            </button>
+
+            {servicesOpen && (
+              <div
+                id="desktop-services-menu"
+                className="absolute left-1/2 top-full z-50 w-[540px] -translate-x-1/2 pt-2"
+              >
+                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-xl ring-1 ring-slate-900/5">
+                  <div className="mb-2.5 flex items-center justify-between border-b border-slate-100 pb-2 px-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                      Digital Services
+                    </span>
+                    <Link
+                      to="/services"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8]"
+                    >
+                      All Services <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {SERVICES.map((service) => (
+                      <Link
+                        key={service.slug}
+                        to={`/services/${service.slug}`}
+                        className="group flex items-start gap-2.5 rounded-lg p-2 transition-colors hover:bg-[#F5F7FB]"
+                      >
+                        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-blue-50 text-[#2563EB] group-hover:bg-[#2563EB] group-hover:text-white transition-colors">
+                          <ServiceIcon name={service.iconName} className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="text-sm font-semibold text-[#0B1730] group-hover:text-[#2563EB]">
+                          {service.title}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
 
-          {/* Mobile Menu Trigger */}
+          <a
+            href="/#technologies"
+            onClick={handleTechnologiesClick}
+            className="px-2.5 py-2 text-sm font-medium text-[#172033] rounded-md transition-colors hover:text-[#2563EB]"
+          >
+            Technologies
+          </a>
+
+          <NavLink to="/portfolio" className={navLinkClass}>
+            Our Work
+          </NavLink>
+          <NavLink to="/about" className={navLinkClass}>
+            About
+          </NavLink>
+          <NavLink to="/contact" className={navLinkClass}>
+            Contact
+          </NavLink>
+        </nav>
+
+        {/* Right Action Buttons */}
+        <div className="flex items-center gap-2.5">
+          <Link
+            to="/contact"
+            className="hidden md:inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-[#0B1730] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+          >
+            Let&apos;s Talk
+          </Link>
+          <Link
+            to="/contact"
+            className="hidden sm:inline-flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
+          >
+            Get a Quote
+          </Link>
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors lg:hidden ${
-              isDarkHeroRoute
-                ? 'border-white/20 text-white hover:bg-white/10'
-                : 'border-slate-200 text-[#0B1730] hover:bg-slate-100'
-            }`}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 text-[#0B1730] hover:bg-slate-100 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -145,59 +195,94 @@ export default function Navbar() {
             )}
           </button>
         </div>
+      </div>
 
-        {/* Full-Screen Animated Mobile Menu Overlay */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.nav
-              id="mobile-navigation"
-              aria-label="Mobile"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 top-[76px] bottom-0 z-50 flex flex-col justify-between overflow-y-auto bg-[#0B1730] px-6 py-8 text-white lg:hidden"
-            >
-              <div className="flex flex-col gap-2">
-                {NAV_ITEMS.map((item, idx) => (
-                  <motion.div
-                    key={item.to}
-                    initial={prefersReducedMotion ? false : { opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.04, duration: 0.25 }}
-                  >
-                    <NavLink
-                      to={item.to}
-                      className={({ isActive }) =>
-                        `flex items-center justify-between border-b border-white/10 py-4 text-3xl font-extrabold tracking-tight transition-colors ${
-                          isActive ? 'text-[#F59E0B]' : 'text-white hover:text-blue-300'
-                        }`
-                      }
-                    >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="h-5 w-5 opacity-60" aria-hidden="true" />
-                    </NavLink>
-                  </motion.div>
-                ))}
-              </div>
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <nav
+          id="mobile-navigation"
+          aria-label="Mobile"
+          className="border-t border-slate-200 bg-white px-4 pb-6 pt-3 shadow-lg lg:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            <NavLink to="/" end className={navLinkClass}>
+              Home
+            </NavLink>
 
-              <div className="mt-8 space-y-4 border-t border-white/10 pt-6">
-                <Link
-                  to="/contact"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-4 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
+            <div>
+              <button
+                type="button"
+                aria-expanded={mobileServicesOpen}
+                aria-controls="mobile-services-submenu"
+                onClick={() => setMobileServicesOpen((prev) => !prev)}
+                className="flex w-full items-center justify-between rounded-md px-2.5 py-2 text-sm font-medium text-[#172033] hover:bg-slate-50"
+              >
+                <span>Services</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform ${
+                    mobileServicesOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+              {mobileServicesOpen && (
+                <div
+                  id="mobile-services-submenu"
+                  className="ml-3 mt-1 flex flex-col gap-1 border-l-2 border-slate-200 pl-3"
                 >
-                  Start a Project
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span>{BRAND_CONFIG.phoneDisplay}</span>
-                  <span>{BRAND_CONFIG.tagline}</span>
+                  <Link
+                    to="/services"
+                    className="rounded-md px-2.5 py-1.5 text-sm font-semibold text-[#2563EB]"
+                  >
+                    All Services
+                  </Link>
+                  {SERVICES.map((service) => (
+                    <Link
+                      key={service.slug}
+                      to={`/services/${service.slug}`}
+                      className="rounded-md px-2.5 py-1.5 text-sm text-slate-700 hover:bg-slate-50"
+                    >
+                      {service.title}
+                    </Link>
+                  ))}
                 </div>
-              </div>
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </header>
-    </>
+              )}
+            </div>
+
+            <a
+              href="/#technologies"
+              onClick={handleTechnologiesClick}
+              className="rounded-md px-2.5 py-2 text-sm font-medium text-[#172033] hover:text-[#2563EB]"
+            >
+              Technologies
+            </a>
+            <NavLink to="/portfolio" className={navLinkClass}>
+              Our Work
+            </NavLink>
+            <NavLink to="/about" className={navLinkClass}>
+              About
+            </NavLink>
+            <NavLink to="/contact" className={navLinkClass}>
+              Contact
+            </NavLink>
+
+            <div className="mt-3 grid grid-cols-2 gap-2.5 border-t border-slate-100 pt-3">
+              <Link
+                to="/contact"
+                className="flex items-center justify-center rounded-lg border border-slate-300 py-2.5 text-sm font-semibold text-[#0B1730]"
+              >
+                Let&apos;s Talk
+              </Link>
+              <Link
+                to="/contact"
+                className="flex items-center justify-center rounded-lg bg-[#2563EB] py-2.5 text-sm font-semibold text-white"
+              >
+                Get a Quote
+              </Link>
+            </div>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 }

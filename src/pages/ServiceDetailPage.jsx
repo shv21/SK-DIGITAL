@@ -16,6 +16,14 @@ const MINI_PROCESS = [
   '04. Testing, Launch & Support',
 ];
 
+const CATEGORY_MAP = {
+  Websites: 'Websites',
+  Applications: 'Applications',
+  SEO: 'Digital Experiences',
+  'Digital Marketing': 'Marketing',
+  'Social Media': 'Marketing',
+};
+
 export default function ServiceDetailPage() {
   const { slug } = useParams();
   const service = getServiceBySlug(slug);
@@ -24,7 +32,8 @@ export default function ServiceDetailPage() {
     return <NotFoundPage />;
   }
 
-  const relatedProjects = PROJECTS.filter((p) => p.category === service.category);
+  const mappedCategory = CATEGORY_MAP[service.category] || service.category;
+  const relatedProjects = PROJECTS.filter((p) => p.category === mappedCategory);
   const displayProjects = relatedProjects.length > 0 ? relatedProjects : PROJECTS.slice(0, 2);
 
   return (

@@ -8,9 +8,8 @@ export const PROJECT_CATEGORIES = [
   'All',
   'Websites',
   'Applications',
-  'Digital Marketing',
-  'SEO',
-  'Social Media',
+  'Digital Experiences',
+  'Marketing',
 ];
 
 export const PROJECTS = [
@@ -95,7 +94,7 @@ export const PROJECTS = [
   {
     slug: 'regional-education-institute-seo-structure',
     title: 'VidyaSetu Academy — Technical SEO & GEO Architecture',
-    category: 'SEO',
+    category: 'Digital Experiences',
     isDemo: true,
     badge: 'Demonstration Concept',
     shortDescription:
@@ -134,7 +133,7 @@ export const PROJECTS = [
   {
     slug: 'pan-india-d2c-campaign-landing-system',
     title: 'KalaCraft Home — Campaign Landing & Meta Ads Funnel',
-    category: 'Digital Marketing',
+    category: 'Marketing',
     isDemo: true,
     badge: 'Demonstration Concept',
     shortDescription:
@@ -173,7 +172,7 @@ export const PROJECTS = [
   {
     slug: 'service-brand-social-content-system',
     title: 'Nirman Associates — Social Media Brand Kit & Calendar',
-    category: 'Social Media',
+    category: 'Marketing',
     isDemo: true,
     badge: 'Demonstration Concept',
     shortDescription:

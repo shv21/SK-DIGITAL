@@ -21,8 +21,10 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || 'http://localhost:5173,ht
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);
+allowedOrigins.push(`http://localhost:${PORT}`, `http://127.0.0.1:${PORT}`);
 
 app.use(
+  '/api',
   cors({
     origin(origin, callback) {
       if (!origin || allowedOrigins.includes(origin)) {

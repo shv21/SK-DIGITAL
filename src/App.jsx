@@ -9,6 +9,8 @@ const ServiceDetailPage = lazy(() => import('./pages/ServiceDetailPage'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
+const InsightsPage = lazy(() => import('./pages/InsightsPage'));
+const InsightDetailPage = lazy(() => import('./pages/InsightDetailPage'));
 const FaqPage = lazy(() => import('./pages/FaqPage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -34,6 +36,8 @@ export default function App() {
             <Route path="/portfolio" element={<PortfolioPage />} />
             <Route path="/portfolio/:slug" element={<CaseStudyPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/insights" element={<InsightsPage />} />
+            <Route path="/insights/:slug" element={<InsightDetailPage />} />
             <Route path="/faq" element={<FaqPage />} />
             <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
             <Route path="/terms-and-conditions" element={<LegalPage type="terms" />} />

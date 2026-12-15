@@ -1,135 +1,134 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { BarChart3, CheckCircle2, Globe, Smartphone, Sparkles } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { BarChart3, Globe, Layers, Smartphone } from 'lucide-react';
 
 export default function HeroVisual() {
   const prefersReducedMotion = useReducedMotion();
-
-  const Wrapper = prefersReducedMotion ? 'div' : motion.div;
-  const wrapperProps = prefersReducedMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 20 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-      };
+  const { scrollY } = useScroll();
+  const yLayerSlow = useTransform(scrollY, [0, 500], [0, prefersReducedMotion ? 0 : 28]);
+  const yLayerFast = useTransform(scrollY, [0, 500], [0, prefersReducedMotion ? 0 : -24]);
 
   return (
-    <Wrapper {...wrapperProps} className="relative mx-auto w-full max-w-xl lg:max-w-none">
-      {/* Subtle Background Glows */}
-      <div className="pointer-events-none absolute -right-6 -top-8 h-56 w-56 rounded-full bg-[#2563EB]/12 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-8 left-4 h-48 w-48 rounded-full bg-[#F59E0B]/12 blur-3xl" />
+    <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
+      {/* Ambient Accent Orbs */}
+      <div className="pointer-events-none absolute -right-12 -top-12 h-72 w-72 rounded-full bg-[#2563EB]/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-10 left-6 h-56 w-56 rounded-full bg-[#F59E0B]/15 blur-3xl" />
 
-      <div className="relative rounded-3xl border border-slate-200/90 bg-white/90 p-4 shadow-xl ring-1 ring-slate-900/5 backdrop-blur sm:p-6">
-        {/* Main Website Browser Mockup */}
-        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-slate-100 bg-[#0B1730] px-4 py-2.5">
+      <div className="relative grid gap-4 sm:grid-cols-12 items-center">
+        {/* Main Layered Browser Interface */}
+        <motion.div
+          style={{ y: yLayerSlow }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="sm:col-span-10 sm:col-start-2 overflow-hidden rounded-2xl border border-white/15 bg-[#142B52]/90 shadow-2xl backdrop-blur-sm"
+        >
+          <div className="flex items-center justify-between border-b border-white/10 bg-[#0B1730]/90 px-4 py-3">
             <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-500/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-slate-500/80" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
               <span className="h-2.5 w-2.5 rounded-full bg-[#F59E0B]" />
             </div>
-            <div className="flex items-center gap-1.5 rounded-md bg-white/10 px-3 py-1 text-[11px] font-medium text-slate-200">
-              <Globe className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
-              <span>Responsive Web Architecture</span>
+            <div className="flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-[11px] font-medium text-slate-300">
+              <Globe className="h-3 w-3 text-[#2563EB]" aria-hidden="true" />
+              <span>skdigitaltechnologies.in</span>
             </div>
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-blue-300">
-              HTTPS
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#F59E0B]">
+              Studio
             </span>
           </div>
 
-          <div className="grid gap-4 p-4 sm:grid-cols-12 sm:p-5">
-            <div className="sm:col-span-7 space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-[11px] font-semibold text-[#2563EB]">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
-                Custom Digital Solution
-              </span>
-              <div className="space-y-2">
-                <div className="h-3.5 w-4/5 rounded-md bg-[#0B1730]" />
-                <div className="h-3.5 w-3/5 rounded-md bg-[#142B52]/80" />
-                <div className="h-2 w-full rounded bg-slate-200" />
-                <div className="h-2 w-5/6 rounded bg-slate-200" />
-              </div>
-              <div className="flex items-center gap-2 pt-1">
-                <span className="rounded-lg bg-[#2563EB] px-3 py-1.5 text-[11px] font-semibold text-white">
-                  Start Project
-                </span>
-                <span className="rounded-lg border border-slate-200 px-3 py-1.5 text-[11px] font-semibold text-[#172033]">
-                  View Scope
-                </span>
-              </div>
-            </div>
-
-            {/* Embedded Analytics Preview */}
-            <div className="sm:col-span-5 rounded-xl border border-slate-100 bg-[#F5F7FB] p-3.5 flex flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-[#0B1730]">Search &amp; Ads</span>
-                <BarChart3 className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
-              </div>
-              <div className="mt-3 flex items-end gap-1.5 h-16">
-                <div className="w-1/5 rounded-t bg-blue-200 h-6" />
-                <div className="w-1/5 rounded-t bg-blue-300 h-9" />
-                <div className="w-1/5 rounded-t bg-[#2563EB]/70 h-11" />
-                <div className="w-1/5 rounded-t bg-[#2563EB] h-14" />
-                <div className="w-1/5 rounded-t bg-[#F59E0B] h-16" />
-              </div>
-              <div className="mt-2.5 flex items-center justify-between text-[10px] text-slate-500">
-                <span>SEO • Meta • Google</span>
-                <span className="font-semibold text-[#0B1730]">Tracked</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Lower Row: Mobile App Card + Engineering Checklist */}
-        <div className="mt-4 grid gap-4 sm:grid-cols-12">
-          {/* Mobile App Mockup */}
-          <div className="sm:col-span-6 rounded-2xl border border-slate-200 bg-[#0B1730] p-4 text-white shadow-sm">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-200">
-                <Smartphone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
-                Mobile-First Experience
-              </span>
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-            </div>
-            <div className="mt-3 space-y-2 rounded-xl bg-[#142B52] p-3">
-              <div className="flex items-center justify-between">
-                <div className="h-2 w-20 rounded bg-white/80" />
-                <div className="h-2 w-8 rounded bg-[#F59E0B]" />
-              </div>
-              <div className="h-2 w-32 rounded bg-slate-300/40" />
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                <div className="rounded-lg bg-white/10 p-2 text-[10px] text-slate-200">
-                  Clean UI
+          <div className="p-5 sm:p-7 space-y-5">
+            <div className="flex items-start justify-between gap-4">
+              <div className="space-y-2.5 flex-1">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB]/20 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-blue-200">
+                  <Layers className="h-3 w-3" aria-hidden="true" />
+                  Digital Experience Architecture
                 </div>
-                <div className="rounded-lg bg-[#2563EB] p-2 text-[10px] font-semibold text-white">
-                  WhatsApp CTA
+                <div className="h-4 w-3/4 rounded bg-white/90" />
+                <div className="h-4 w-1/2 rounded bg-white/40" />
+              </div>
+              <div className="hidden sm:flex h-12 w-12 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-lg">
+                <BarChart3 className="h-6 w-6" aria-hidden="true" />
+              </div>
+            </div>
+
+            {/* Layered Analytics & Campaign Bars */}
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-xl border border-white/10 bg-[#0B1730]/70 p-3.5">
+                <div className="text-[10px] uppercase tracking-wider text-slate-400">Web</div>
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-full w-4/5 rounded-full bg-[#2563EB]" />
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#0B1730]/70 p-3.5">
+                <div className="text-[10px] uppercase tracking-wider text-slate-400">Apps</div>
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-full w-3/4 rounded-full bg-white/80" />
+                </div>
+              </div>
+              <div className="rounded-xl border border-white/10 bg-[#0B1730]/70 p-3.5">
+                <div className="text-[10px] uppercase tracking-wider text-slate-400">Growth</div>
+                <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10">
+                  <div className="h-full w-5/6 rounded-full bg-[#F59E0B]" />
                 </div>
               </div>
             </div>
           </div>
+        </motion.div>
 
-          {/* Delivery Standards Card */}
-          <div className="sm:col-span-6 rounded-2xl border border-slate-200 bg-[#F5F7FB] p-4 flex flex-col justify-between">
-            <div className="text-xs font-bold uppercase tracking-wider text-[#142B52]">
-              Built With Clarity
-            </div>
-            <ul className="mt-2.5 space-y-2 text-xs text-[#172033]">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                <span>Mobile-responsive layouts</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                <span>SEO &amp; GEO ready structure</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
-                <span>Direct WhatsApp conversion</span>
-              </li>
-            </ul>
+        {/* Overlapping Mobile App Frame */}
+        <motion.div
+          style={{ y: yLayerFast }}
+          initial={prefersReducedMotion ? false : { opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="sm:col-span-6 sm:col-start-1 sm:-mt-10 z-10 rounded-2xl border border-white/15 bg-[#0B1730] p-4 shadow-2xl ring-1 ring-black/20"
+        >
+          <div className="flex items-center justify-between">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-white">
+              <Smartphone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+              Mobile Interface
+            </span>
+            <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+              Responsive
+            </span>
           </div>
-        </div>
+          <div className="mt-3 space-y-2 rounded-xl bg-white/5 p-3">
+            <div className="h-2 w-24 rounded bg-white/80" />
+            <div className="h-1.5 w-36 rounded bg-white/30" />
+            <div className="mt-2 flex gap-2">
+              <span className="rounded-md bg-[#2563EB] px-2.5 py-1 text-[10px] font-semibold text-white">
+                Explore
+              </span>
+              <span className="rounded-md border border-white/15 px-2.5 py-1 text-[10px] text-slate-200">
+                WhatsApp
+              </span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right Accent Readout */}
+        <motion.div
+          style={{ y: yLayerFast }}
+          initial={prefersReducedMotion ? false : { opacity: 0, x: 16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.75, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="sm:col-span-6 sm:col-start-7 sm:-mt-6 rounded-2xl border border-white/15 bg-[#142B52] p-4 shadow-xl"
+        >
+          <div className="flex items-center justify-between text-[11px] font-semibold text-slate-300">
+            <span>SEO • GEO • Paid Media</span>
+            <span className="h-2 w-2 rounded-full bg-[#F59E0B]" />
+          </div>
+          <div className="mt-3 flex items-end gap-1.5 h-12">
+            <div className="w-1/6 rounded-t bg-white/20 h-4" />
+            <div className="w-1/6 rounded-t bg-white/30 h-6" />
+            <div className="w-1/6 rounded-t bg-[#2563EB]/70 h-8" />
+            <div className="w-1/6 rounded-t bg-[#2563EB] h-10" />
+            <div className="w-1/6 rounded-t bg-[#F59E0B]/80 h-11" />
+            <div className="w-1/6 rounded-t bg-[#F59E0B] h-12" />
+          </div>
+        </motion.div>
       </div>
-    </Wrapper>
+    </div>
   );
 }

@@ -1,438 +1,417 @@
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import {
-  ArrowRight,
-  Bot,
-  CheckCircle2,
-  Code2,
-  Globe,
-  MessageCircle,
-  Search,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowRight, Code2, Database, GitBranch, Globe, Server, Terminal } from 'lucide-react';
 import SEO from '../components/SEO';
-import HeroVisual from '../components/HeroVisual';
 import Reveal from '../components/Reveal';
 import ProjectMockup from '../components/ProjectMockup';
-import TestimonialsSection from '../components/TestimonialsSection';
-import WhyChooseSection from '../components/sections/WhyChooseSection';
-import ServicesShowcase from '../components/sections/ServicesShowcase';
-import TechStackTabs from '../components/sections/TechStackTabs';
-import DeliveryProcess from '../components/sections/DeliveryProcess';
-import SpecialistSolutions from '../components/sections/SpecialistSolutions';
 import { BRAND_CONFIG } from '../config/brand';
 import { PROJECTS } from '../data/projects';
-import { TESTIMONIALS } from '../data/testimonials';
 
-const CAPABILITY_STRIP = [
-  { label: 'Website Development', icon: Globe },
-  { label: 'Application Development', icon: Smartphone },
-  { label: 'Digital Marketing', icon: TrendingUp },
-  { label: 'SEO Optimization', icon: Search },
-  { label: 'Business Automation', icon: Bot },
-  { label: 'Custom Digital Solutions', icon: Code2 },
+const SERVICES_LIST = [
+  {
+    title: 'Website Development',
+    slug: 'website-development',
+    summary: 'Custom business websites, landing pages, and e-commerce storefronts.',
+  },
+  {
+    title: 'App Development',
+    slug: 'app-development',
+    summary: 'Practical web and mobile applications built for everyday workflows.',
+  },
+  {
+    title: 'Digital Marketing',
+    slug: 'digital-marketing',
+    summary: 'Coordinated online marketing aligned with your business goals.',
+  },
+  {
+    title: 'SEO & GEO',
+    slug: 'seo-services',
+    summary: 'Search engine and AI-answer visibility built on clean technical structure.',
+  },
+  {
+    title: 'Google Ads',
+    slug: 'google-ads',
+    summary: 'High-intent search campaigns capturing active buyer enquiries.',
+  },
+  {
+    title: 'Meta Ads',
+    slug: 'meta-ads',
+    summary: 'Targeted Facebook and Instagram campaigns driving WhatsApp conversations.',
+  },
+  {
+    title: 'Social Media Management',
+    slug: 'social-media-management',
+    summary: 'Consistent brand visuals and structured monthly publishing.',
+  },
 ];
 
-const TRUST_HIGHLIGHTS = [
+const WHY_POINTS = [
   {
-    title: 'Custom-Built Solutions',
-    description: 'Every website and application is structured around your actual requirements.',
+    title: 'Thoughtful Solutions',
+    text: 'Every build starts with understanding your business model and actual requirements.',
   },
   {
-    title: 'Responsive Experiences',
-    description: 'Consistent usability across mobile phones, tablets, laptops, and desktops.',
+    title: 'Modern Development',
+    text: 'Clean, maintainable code engineered for speed and cross-device responsiveness.',
   },
-  {
-    title: 'Transparent Communication',
-    description: 'Direct updates, realistic timelines, and clear scope with zero hidden surprises.',
-  },
-  {
-    title: 'Client-Focused Delivery',
-    description: 'Built for speed, clarity, and real business enquiries—not vanity metrics.',
-  },
-];
-
-const COMMITMENT_ITEMS = [
   {
     title: 'Clear Communication',
-    text: 'Work directly with Shubham Kumar from discovery through launch with timely, plain-language updates.',
+    text: 'Direct collaboration with zero agency layers and transparent scope.',
   },
   {
-    title: 'Transparent Project Scope',
-    text: 'Every feature, milestone, and deliverable is documented upfront before development begins.',
-  },
-  {
-    title: 'Requirement-Based Solutions',
-    text: 'Recommendations tailored to your business stage and goals—without unnecessary complexity.',
-  },
-  {
-    title: 'Agreed Deliverables & Handover',
-    text: 'Clean deployment, source ownership, and agreed post-launch maintenance support.',
+    title: 'Reliable Delivery',
+    text: 'Structured milestones, thorough testing, and dependable post-launch support.',
   },
 ];
 
-const RIGHT_FIT_POINTS = [
-  'Clear communication',
-  'Transparent project scope',
-  'Requirement-based solutions',
-  'Direct collaboration',
-  'Agreed deliverables',
+const TECHNOLOGIES = [
+  { name: 'HTML5', icon: Globe },
+  { name: 'CSS3', icon: Code2 },
+  { name: 'JavaScript', icon: Terminal },
+  { name: 'React', icon: Code2 },
+  { name: 'Tailwind CSS', icon: Code2 },
+  { name: 'Node.js', icon: Server },
+  { name: 'Express.js', icon: Server },
+  { name: 'MongoDB', icon: Database },
+  { name: 'Firebase', icon: Database },
+  { name: 'REST APIs', icon: Globe },
+  { name: 'Git & GitHub', icon: GitBranch },
+  { name: 'Vite', icon: Terminal },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Discover',
+    text: 'Understand your business, objectives, and project requirements.',
+  },
+  {
+    num: '02',
+    title: 'Plan',
+    text: 'Define the project scope, timeline, architecture, and deliverables.',
+  },
+  {
+    num: '03',
+    title: 'Build',
+    text: 'Design the interface and develop the website, app, or campaign.',
+  },
+  {
+    num: '04',
+    title: 'Deliver',
+    text: 'Test across devices, deploy cleanly, and hand over with support.',
+  },
 ];
 
 export default function HomePage() {
   const prefersReducedMotion = useReducedMotion();
-  const featuredProjects = PROJECTS.slice(0, 3);
+  const selectedProjects = PROJECTS.slice(0, 3);
 
   return (
     <>
       <SEO
         title=""
-        description="SK Digital Technologies builds custom websites, mobile applications, SEO, and digital marketing solutions for businesses across India."
+        description="SK Digital Technologies builds professional websites, applications, and digital marketing solutions for businesses across India."
         path="/"
       />
 
-      {/* SECTION 02 — ENTERPRISE TWO-COLUMN HERO */}
-      <section className="bg-white pt-12 pb-16 sm:pt-16 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 space-y-6"
-            >
-              <span className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" aria-hidden="true" />
-                Your Digital Growth Partner
-              </span>
+      {/* SECTION A — 50/50 BLACK & EDGE-TO-EDGE PHOTOGRAPH HERO */}
+      <section className="relative bg-[#090C14] text-white lg:min-h-[86vh] lg:grid lg:grid-cols-2">
+        {/* Left 50% — Black Canvas + Bold White Typography */}
+        <div className="flex items-center px-6 py-20 sm:px-10 lg:px-16 xl:px-24">
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-xl space-y-6"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#F59E0B]">
+              Digital Solutions
+            </p>
 
-              <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-[#0B1730] sm:text-5xl lg:text-[3.25rem]">
-                Websites, Apps &amp; Digital Solutions Built for Your Business.
-              </h1>
+            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">
+              Digital Experiences That Move Your Business Forward.
+            </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-                We help businesses establish and grow their digital presence through professional
-                website development, application development and strategic digital marketing
-                solutions.
-              </p>
+            <p className="text-base leading-relaxed text-slate-300 sm:text-lg">
+              We build professional websites, applications and digital marketing solutions that help
+              businesses establish their presence and reach more customers.
+            </p>
 
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
-                <Link
-                  to="/contact"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
-                >
-                  Get a Free Consultation
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-
-                <Link
-                  to="/contact"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#0B1730] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
-                >
-                  Submit Your Project
-                </Link>
-              </div>
-
-              <p className="text-xs font-medium text-slate-500 sm:text-sm">
-                Let&apos;s turn your ideas into practical digital solutions.
-              </p>
-            </motion.div>
-
-            <div className="lg:col-span-6">
-              <HeroVisual />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 03 — BUSINESS CAPABILITY STRIP */}
-      <section className="border-y border-slate-200 bg-[#F5F7FB] py-8" aria-label="Core capabilities">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-bold uppercase tracking-[0.16em] text-[#142B52]">
-            Digital Solutions for Businesses with Big Ideas.
-          </p>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {CAPABILITY_STRIP.map((item) => {
-              const Icon = item.icon;
-              return (
-                <li
-                  key={item.label}
-                  className="flex items-center justify-center gap-2.5 rounded-lg border border-slate-200/80 bg-white px-3.5 py-3 text-center shadow-xs"
-                >
-                  <Icon className="h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                  <span className="text-xs font-semibold text-[#0B1730]">{item.label}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-
-      {/* SECTION 04 — WHY WORK WITH SK DIGITAL? (8-FEATURE GRID) */}
-      <WhyChooseSection />
-
-      {/* SECTION 05 — TRUSTED HANDS & QUALITATIVE HIGHLIGHTS */}
-      <section className="bg-[#0B1730] py-20 text-white sm:py-24" aria-labelledby="trusted-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            <Reveal className="lg:col-span-5 space-y-5">
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
-                <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                Dependable Partnership
-              </span>
-              <h2 id="trusted-heading" className="text-3xl font-extrabold sm:text-4xl">
-                Your Digital Projects in Trusted Hands.
-              </h2>
-              <p className="text-base leading-relaxed text-slate-300">
-                &ldquo;We believe reliable digital work comes from listening carefully, planning
-                honestly, and writing clean code that serves your customers without friction.&rdquo;
-              </p>
-              <div className="text-xs font-semibold uppercase tracking-wider text-blue-300">
-                {BRAND_CONFIG.ownerName} • {BRAND_CONFIG.brandName}
-              </div>
-            </Reveal>
-
-            <div className="lg:col-span-7 grid gap-5 sm:grid-cols-2">
-              {TRUST_HIGHLIGHTS.map((item, idx) => (
-                <Reveal key={item.title} delay={idx * 0.05}>
-                  <div className="h-full rounded-xl border border-white/10 bg-[#142B52]/75 p-6">
-                    <span className="inline-block h-1.5 w-8 rounded-full bg-[#F59E0B]" />
-                    <h3 className="mt-4 text-lg font-bold text-white">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                      {item.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 06 — OUR DIGITAL SERVICES (INTERACTIVE SHOWCASE) */}
-      <ServicesShowcase />
-
-      {/* SECTION 07 — TECHNOLOGIES BEHIND OUR SOLUTIONS (INTERACTIVE TABS) */}
-      <TechStackTabs />
-
-      {/* SECTION 08 — FEATURED PROJECTS / CASE STUDIES */}
-      <section className="bg-[#F5F7FB] py-20 sm:py-24" aria-labelledby="solutions-built-heading">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
-                Case Studies &amp; Concepts
-              </span>
-              <h2
-                id="solutions-built-heading"
-                className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1730] sm:text-4xl"
+            <div className="pt-2">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-3 bg-white px-7 py-3.5 text-sm font-bold text-[#090C14] transition-colors hover:bg-[#2563EB] hover:text-white"
               >
-                Solutions We&apos;ve Built.
-              </h2>
-              <p className="mt-3 text-base text-slate-600">
-                Explore selected digital projects and the solutions behind them. Demonstration
-                concepts are clearly labeled.
-              </p>
+                <span>Let&apos;s Talk</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </Link>
             </div>
-            <Link
-              to="/portfolio"
-              className="inline-flex shrink-0 items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#0B1730] hover:border-[#2563EB] hover:text-[#2563EB]"
-            >
-              View All Projects
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </Reveal>
-
-          <div className="mt-12 space-y-12">
-            {featuredProjects.map((project, idx) => {
-              const reverse = idx % 2 === 1;
-              return (
-                <Reveal key={project.slug}>
-                  <article className="grid items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:grid-cols-12 lg:gap-10">
-                    <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}>
-                      <ProjectMockup project={project} size="md" />
-                    </div>
-
-                    <div
-                      className={`lg:col-span-6 space-y-4 ${
-                        reverse ? 'lg:order-1' : 'lg:order-2'
-                      }`}
-                    >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#2563EB]">
-                          {project.category}
-                        </span>
-                        {project.isDemo && (
-                          <span className="rounded-md bg-amber-50 px-2.5 py-1 text-xs font-semibold text-[#B45309]">
-                            {project.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="text-2xl font-extrabold text-[#0B1730]">{project.title}</h3>
-                      <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
-                        {project.shortDescription}
-                      </p>
-
-                      <div className="rounded-xl bg-[#F5F7FB] p-4 space-y-2 text-xs text-slate-700">
-                        <div>
-                          <strong className="text-[#0B1730]">Objective: </strong>
-                          {project.objectives[0]}
-                        </div>
-                        <div>
-                          <strong className="text-[#0B1730]">Solution: </strong>
-                          {project.solution}
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="rounded border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="pt-2">
-                        <Link
-                          to={`/portfolio/${project.slug}`}
-                          className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
-                        >
-                          View Case Study
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </Link>
-                      </div>
-                    </div>
-                  </article>
-                </Reveal>
-              );
-            })}
-          </div>
+          </motion.div>
         </div>
+
+        {/* Right 50% — Edge-to-Edge Real Photograph */}
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.85, ease: 'easeOut' }}
+          className="relative min-h-[360px] lg:min-h-full overflow-hidden"
+        >
+          <img
+            src="/images/hero-workspace.jpg"
+            alt="Modern software and creative workspace"
+            className="h-full w-full object-cover"
+          />
+        </motion.div>
       </section>
 
-      {/* SECTION 09 — CLIENT FEEDBACK OR OUR COMMITMENT */}
-      {TESTIMONIALS && TESTIMONIALS.length > 0 ? (
-        <TestimonialsSection />
-      ) : (
-        <section className="bg-white py-20 sm:py-24" aria-labelledby="commitment-heading">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
-                Working Standards
-              </span>
-              <h2
-                id="commitment-heading"
-                className="mt-2 text-3xl font-extrabold tracking-tight text-[#0B1730] sm:text-4xl"
-              >
-                Our Commitment
-              </h2>
-              <p className="mt-3 text-base text-slate-600">
-                Every engagement is guided by clear expectations, honest communication, and
-                accountable delivery.
-              </p>
-            </Reveal>
-
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {COMMITMENT_ITEMS.map((item, idx) => (
-                <Reveal key={item.title} delay={idx * 0.05}>
-                  <div className="h-full rounded-xl border border-slate-200 bg-[#F5F7FB] p-6">
-                    <Sparkles className="h-5 w-5 text-[#F59E0B]" aria-hidden="true" />
-                    <h3 className="mt-4 text-lg font-bold text-[#0B1730]">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* SECTION 10 — OUR PROJECT DELIVERY PROCESS (4 STEPS) */}
-      <DeliveryProcess />
-
-      {/* SECTION 11 — SPECIALIST SOLUTIONS */}
-      <SpecialistSolutions />
-
-      {/* SECTION 12 — WHY START A PROJECT WITH US? */}
-      <section className="bg-[#F5F7FB] py-20 sm:py-24" aria-labelledby="right-fit-heading">
+      {/* SECTION B — SERVICES: WHAT WE DO */}
+      <section className="bg-white py-20 sm:py-28" aria-labelledby="services-heading">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm sm:p-12 lg:grid-cols-12">
-            <div className="lg:col-span-7 space-y-5">
-              <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#2563EB]">
-                Think We&apos;re the Right Fit?
-              </span>
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+            <Reveal className="lg:col-span-5 space-y-6">
               <h2
-                id="right-fit-heading"
-                className="text-3xl font-extrabold tracking-tight text-[#0B1730] sm:text-4xl"
+                id="services-heading"
+                className="text-4xl font-extrabold tracking-tight text-[#0B1730] sm:text-5xl"
               >
-                Let&apos;s Find the Right Digital Solution for Your Business.
+                What We Do
               </h2>
               <p className="text-base leading-relaxed text-slate-600">
-                Every project begins with understanding your goals. Let&apos;s discuss your
-                requirements and identify a practical approach.
+                Design, engineering, and digital marketing structured around real business growth.
               </p>
-              <div className="pt-2">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
-                >
-                  Discuss Your Project
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+              <div className="overflow-hidden">
+                <img
+                  src="/images/services-editorial.jpg"
+                  alt="Digital design and development workspace"
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover"
+                />
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-5">
-              <ul className="space-y-3 rounded-xl bg-[#F5F7FB] p-6 border border-slate-200/80">
-                {RIGHT_FIT_POINTS.map((point) => (
-                  <li key={point} className="flex items-center gap-3 text-sm font-semibold text-[#0B1730]">
-                    <CheckCircle2 className="h-5 w-5 shrink-0 text-[#2563EB]" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="lg:col-span-7 divide-y divide-slate-200 border-y border-slate-200">
+              {SERVICES_LIST.map((service) => (
+                <Link
+                  key={service.slug}
+                  to={`/services/${service.slug}`}
+                  className="group flex items-center justify-between gap-6 py-6 transition-colors hover:bg-[#F5F7FB] px-3 -mx-3"
+                >
+                  <div className="space-y-1">
+                    <h3 className="text-xl font-bold text-[#0B1730] group-hover:text-[#2563EB] transition-colors sm:text-2xl">
+                      {service.title}
+                    </h3>
+                    <p className="text-sm text-slate-600">{service.summary}</p>
+                  </div>
+                  <ArrowRight
+                    className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#2563EB]"
+                    aria-hidden="true"
+                  />
+                </Link>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 13 — FINAL CONVERSION CTA */}
-      <section className="bg-[#0B1730] py-20 text-white" aria-labelledby="final-cta-heading">
-        <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-          <span className="inline-block rounded-full bg-white/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
-            {BRAND_CONFIG.tagline}
-          </span>
-          <h2 id="final-cta-heading" className="mt-4 text-3xl font-extrabold sm:text-5xl">
-            Ready to Take Your Business Digital?
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            Tell us what you want to build. We&apos;ll discuss your requirements and help you plan
-            the next step.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      {/* SECTION C — WHY SK DIGITAL */}
+      <section className="bg-[#F5F7FB] py-20 sm:py-28" aria-labelledby="why-sk-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
+            <Reveal className="lg:col-span-6">
+              <img
+                src="/images/collaboration-studio.jpg"
+                alt="Collaborating on digital product strategy"
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </Reveal>
+
+            <Reveal delay={0.08} className="lg:col-span-6 space-y-8">
+              <h2
+                id="why-sk-heading"
+                className="text-3xl font-extrabold tracking-tight text-[#0B1730] sm:text-5xl"
+              >
+                Technology Meets Business Growth.
+              </h2>
+
+              <div className="divide-y divide-slate-200 border-y border-slate-200">
+                {WHY_POINTS.map((point) => (
+                  <div key={point.title} className="py-5">
+                    <h3 className="text-lg font-bold text-[#0B1730]">{point.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-slate-600">{point.text}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION D — TECHNOLOGIES */}
+      <section
+        id="technologies"
+        className="bg-white py-20 sm:py-24 scroll-mt-16"
+        aria-labelledby="technologies-heading"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-2xl">
+            <h2
+              id="technologies-heading"
+              className="text-3xl font-extrabold tracking-tight text-[#0B1730] sm:text-4xl"
+            >
+              Built With Modern Technology.
+            </h2>
+          </Reveal>
+
+          <div className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-slate-200 pt-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {TECHNOLOGIES.map((tech) => {
+              const Icon = tech.icon;
+              return (
+                <div key={tech.name} className="flex items-center gap-3">
+                  <Icon className="h-5 w-5 shrink-0 text-[#2563EB]" aria-hidden="true" />
+                  <span className="text-sm font-semibold text-[#172033]">{tech.name}</span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION E — OUR WORK: SELECTED PROJECTS */}
+      <section className="bg-[#0B1730] py-20 text-white sm:py-28" aria-labelledby="work-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-8 sm:flex-row sm:items-end">
+            <h2 id="work-heading" className="text-3xl font-extrabold tracking-tight sm:text-5xl">
+              Selected Projects.
+            </h2>
             <Link
-              to="/contact"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
+              to="/portfolio"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#F59E0B] hover:text-white transition-colors"
             >
-              Get a Free Consultation
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              View All Work <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <a
-              href={BRAND_CONFIG.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+          </div>
+
+          {/* Editorial Varied Layout */}
+          <div className="mt-12 space-y-16">
+            {selectedProjects[0] && (
+              <Reveal>
+                <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+                  <div className="lg:col-span-7">
+                    <Link to={`/portfolio/${selectedProjects[0].slug}`} className="block">
+                      <ProjectMockup project={selectedProjects[0]} size="lg" />
+                    </Link>
+                  </div>
+                  <div className="lg:col-span-5 space-y-4">
+                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
+                      {selectedProjects[0].category} • {selectedProjects[0].badge}
+                    </span>
+                    <h3 className="text-2xl font-extrabold sm:text-3xl">
+                      {selectedProjects[0].title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-slate-300 sm:text-base">
+                      {selectedProjects[0].shortDescription}
+                    </p>
+                    <Link
+                      to={`/portfolio/${selectedProjects[0].slug}`}
+                      className="inline-flex items-center gap-2 pt-2 text-sm font-bold text-white hover:text-[#F59E0B]"
+                    >
+                      View Project <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            )}
+
+            <div className="grid gap-12 md:grid-cols-2">
+              {selectedProjects.slice(1).map((project, idx) => (
+                <Reveal key={project.slug} delay={idx * 0.08}>
+                  <article className="space-y-4">
+                    <Link to={`/portfolio/${project.slug}`} className="block">
+                      <ProjectMockup project={project} size="md" />
+                    </Link>
+                    <span className="inline-block text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
+                      {project.category} • {project.badge}
+                    </span>
+                    <h3 className="text-xl font-extrabold sm:text-2xl">{project.title}</h3>
+                    <p className="text-sm leading-relaxed text-slate-300">
+                      {project.shortDescription}
+                    </p>
+                    <Link
+                      to={`/portfolio/${project.slug}`}
+                      className="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-[#F59E0B]"
+                    >
+                      View Project <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION F — OUR PROCESS: FROM IDEA TO LAUNCH */}
+      <section className="bg-[#F5F7FB] py-20 sm:py-28" aria-labelledby="process-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-2xl">
+            <h2
+              id="process-heading"
+              className="text-3xl font-extrabold tracking-tight text-[#0B1730] sm:text-5xl"
             >
-              <MessageCircle className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
-              WhatsApp Us
-            </a>
+              From Idea to Launch.
+            </h2>
+          </Reveal>
+
+          <div className="mt-14 grid gap-8 border-t border-slate-300 pt-10 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS_STEPS.map((item, idx) => (
+              <Reveal key={item.num} delay={idx * 0.06}>
+                <div className="space-y-3">
+                  <span className="block text-4xl font-extrabold text-[#2563EB]">{item.num}.</span>
+                  <h3 className="text-xl font-bold text-[#0B1730]">{item.title}</h3>
+                  <p className="text-sm leading-relaxed text-slate-600">{item.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION G — CONTACT CTA */}
+      <section className="bg-[#090C14] py-24 text-white" aria-labelledby="contact-cta-heading">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div className="max-w-2xl space-y-4">
+              <h2
+                id="contact-cta-heading"
+                className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl"
+              >
+                Have Something in Mind? Let&apos;s Build It.
+              </h2>
+              <p className="text-base text-slate-300 sm:text-lg">
+                Tell us about your project and let&apos;s discuss how we can help.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-4">
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 bg-[#2563EB] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#1D4ED8]"
+              >
+                Start a Project
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a
+                href={BRAND_CONFIG.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-white/25 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
+              >
+                WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>

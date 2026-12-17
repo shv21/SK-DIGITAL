@@ -16,8 +16,11 @@ export const BRAND_CONFIG = {
   whatsappNumber: '918840091758',
   whatsappPrefill:
     'Hi Shubham, I am interested in your digital services. Please share more details.',
+  getWhatsAppUrl(message) {
+    return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  },
   get whatsappHref() {
-    return `https://wa.me/${this.whatsappNumber}?text=${encodeURIComponent(this.whatsappPrefill)}`;
+    return this.getWhatsAppUrl(this.whatsappPrefill);
   },
   location: 'Banda, Uttar Pradesh, India',
   serviceArea: 'All India',

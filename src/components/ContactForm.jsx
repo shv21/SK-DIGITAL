@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { CheckCircle2, AlertCircle, Loader2, MessageCircle, Phone, Send } from 'lucide-react';
+import { CheckCircle2, MessageCircle, Phone, Send } from 'lucide-react';
 import { SERVICES } from '../data/services';
 import { BRAND_CONFIG } from '../config/brand';
 
@@ -57,6 +57,23 @@ function validateField(name, value) {
   }
 }
 
+function buildEnquiryMessage(values) {
+  const lines = [
+    'Hi Shubham, I would like to discuss a project.',
+    '',
+    `*Name:* ${values.fullName.trim()}`,
+  ];
+  const business = values.businessName.trim();
+  if (business) lines.push(`*Business:* ${business}`);
+  lines.push(`*Phone / WhatsApp:* ${values.phone.trim()}`);
+  lines.push(`*Email:* ${values.email.trim()}`);
+  lines.push(`*Service:* ${values.service}`);
+  const budget = values.budget.trim();
+  if (budget) lines.push(`*Budget:* ${budget}`);
+  lines.push('', '*Project Details:*', values.description.trim());
+  return lines.join('\n');
+}
+
 export default function ContactForm({ defaultService = '' }) {
   const formId = useId();
   const [values, setValues] = useState({
@@ -65,10 +82,11 @@ export default function ContactForm({ defaultService = '' }) {
   });
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | submitting | success | error
+  const [status, setStatus] = useState('idle'); // idle | success
   const [serverMessage, setServerMessage] = useState('');
+  const [whatsappUrl, setWhatsappUrl] = useState('');
   const lastSubmittedRef = useRef('');
-  const formStartRef = useRef(Date.now());
+  const lastUrlRef = useRef('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -86,9 +104,11 @@ export default function ContactForm({ defaultService = '' }) {
     setErrors((prev) => ({ ...prev, [name]: fieldError }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (status === 'submitting') return;
+
+    // Silently ignore bots that fill the hidden honeypot field.
+    if (values.website_url_honeypot.trim()) return;
 
     const requiredFields = ['fullName', 'phone', 'email', 'service', 'description'];
     const nextErrors = {};
@@ -118,53 +138,28 @@ export default function ContactForm({ defaultService = '' }) {
       description: values.description.trim(),
     });
 
-    if (lastSubmittedRef.current === fingerprint) {
-      setStatus('error');
-      setServerMessage(
-        'This enquiry was already submitted. For immediate follow-up, please message us on WhatsApp.'
-      );
+    // Same enquiry clicked twice — reopen the same WhatsApp chat instead of duplicating.
+    if (lastSubmittedRef.current === fingerprint && lastUrlRef.current) {
+      window.open(lastUrlRef.current, '_blank', 'noopener,noreferrer');
       return;
     }
 
-    setStatus('submitting');
-    setServerMessage('');
+    const message = buildEnquiryMessage(values);
+    const url = BRAND_CONFIG.getWhatsAppUrl(message);
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...values,
-          submittedAfterMs: Date.now() - formStartRef.current,
-        }),
-      });
+    lastSubmittedRef.current = fingerprint;
+    lastUrlRef.current = url;
+    setWhatsappUrl(url);
+    setStatus('success');
+    setValues({ ...INITIAL_VALUES, service: defaultService });
+    setTouched({});
+    setErrors({});
+    setServerMessage(
+      'Opening WhatsApp with your enquiry details. If the chat did not open automatically, tap the button below to send it.'
+    );
 
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        setStatus('error');
-        setServerMessage(
-          data.message ||
-            'Unable to submit your enquiry right now. Please try WhatsApp or call directly.'
-        );
-        return;
-      }
-
-      lastSubmittedRef.current = fingerprint;
-      setStatus('success');
-      setServerMessage(
-        data.message ||
-          'Thank you! Your enquiry has been received. Shubham will review your requirements and get back to you shortly.'
-      );
-      setValues({ ...INITIAL_VALUES, service: defaultService });
-      setTouched({});
-      setErrors({});
-    } catch {
-      setStatus('error');
-      setServerMessage(
-        'Network error while sending your enquiry. Please connect directly via WhatsApp or phone.'
-      );
-    }
+    // Open WhatsApp with the enquiry pre-filled (triggered directly by the submit click).
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   const inputBaseClass =
@@ -393,16 +388,22 @@ export default function ContactForm({ defaultService = '' }) {
 
         <div aria-live="polite">
           {status === 'success' && (
-            <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
-              <p>{serverMessage}</p>
-            </div>
-          )}
-
-          {status === 'error' && (
-            <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" aria-hidden="true" />
-              <p>{serverMessage}</p>
+            <div className="flex flex-col gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                <p>{serverMessage}</p>
+              </div>
+              {whatsappUrl && (
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-lg bg-[#128C7E] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0e7566]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  Open WhatsApp
+                </a>
+              )}
             </div>
           )}
         </div>
@@ -410,20 +411,10 @@ export default function ContactForm({ defaultService = '' }) {
         <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
           <button
             type="submit"
-            disabled={status === 'submitting'}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-70"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1D4ED8]"
           >
-            {status === 'submitting' ? (
-              <>
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                Sending Enquiry...
-              </>
-            ) : (
-              <>
-                <Send className="h-4 w-4" aria-hidden="true" />
-                Submit Enquiry
-              </>
-            )}
+            <Send className="h-4 w-4" aria-hidden="true" />
+            Send Enquiry on WhatsApp
           </button>
 
           <a

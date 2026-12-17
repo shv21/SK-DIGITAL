@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-re
 import SEO from '../components/SEO';
 import Reveal from '../components/Reveal';
 import ServiceIcon from '../components/ServiceIcon';
+import PackagesSection from '../components/PackagesSection';
 import { SERVICES } from '../data/services';
 import { BRAND_CONFIG } from '../config/brand';
 
@@ -11,7 +12,7 @@ export default function ServicesPage() {
     <>
       <SEO
         title="Services"
-        description="Explore Website Development, App Development, Digital Marketing, Performance Marketing, SEO, GEO Optimization, Meta Ads, Google Ads, and Social Media Management."
+        description="Explore Website Development, App Development, Digital Marketing, SEO, GEO Optimization, Meta Ads, Google Ads, Social Media, Email Marketing, Content Marketing, Analytics, CRO, and nonprofit fundraising services."
         path="/services"
       />
 
@@ -96,6 +97,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <PackagesSection />
 
       <section className="bg-[#F5F7FB] py-16">
         <div className="mx-auto max-w-5xl px-5 sm:px-8">

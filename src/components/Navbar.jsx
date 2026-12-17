@@ -109,7 +109,7 @@ export default function Navbar() {
                   id="desktop-services-menu"
                   className="absolute left-0 top-full z-50 w-72 pt-3"
                 >
-                  <div className="rounded-lg border border-white/10 bg-[#0B1730] p-2 shadow-2xl">
+                  <div className="max-h-[70vh] overflow-y-auto rounded-lg border border-white/10 bg-[#0B1730] p-2 shadow-2xl">
                     <Link
                       to="/services"
                       className="flex items-center justify-between rounded-md px-3 py-2 text-xs font-bold uppercase tracking-wider text-[#F59E0B] hover:bg-white/5"

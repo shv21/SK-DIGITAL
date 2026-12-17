@@ -95,6 +95,102 @@ export const INSIGHTS = [
       },
     ],
   },
+  {
+    slug: 'bot-or-not-fundraising-copy-written-by-chatgpt',
+    title: 'Bot or Not: Can You Tell If Fundraising Copy Was Written by ChatGPT?',
+    category: 'Digital Marketing',
+    readTime: '4 min read',
+    publishedLabel: 'Editorial Guide',
+    excerpt:
+      'AI can draft a fundraising appeal in seconds, but donors still respond to authenticity, specificity, and a clear sense of mission. Here is how to tell the difference and use AI responsibly.',
+    sections: [
+      {
+        heading: 'Why AI Copy Feels Different',
+        body: 'AI-generated appeals are usually grammatically clean, but they often rely on broad phrases like "make a difference" without naming the people, places, or outcomes that make your work specific. Donors notice when a message could have been written for any organization.',
+      },
+      {
+        heading: 'The Details Donors Actually Notice',
+        body: 'Strong fundraising copy includes real stories, concrete numbers, and a clear explanation of what a gift makes possible. Those details are difficult to invent convincingly, which is why human review and organizational knowledge remain essential.',
+      },
+      {
+        heading: 'A Practical Way to Use AI Well',
+        body: 'Use AI for brainstorming, outlining, and first drafts, then rewrite with your own voice, verify every fact, and add the details only your team knows. The goal is faster production without losing the authenticity that earns trust.',
+      },
+    ],
+  },
+  {
+    slug: 'better-digital-fundraising-better-online-experience',
+    title: 'Better Digital Fundraising Starts With Crafting a Better Online Experience',
+    category: 'Website Development',
+    readTime: '5 min read',
+    publishedLabel: 'Digital Strategy',
+    excerpt:
+      'Donors decide whether to give within moments of landing on your page. Clear storytelling, fast mobile performance, and a frictionless donation path matter more than a flashy redesign.',
+    sections: [
+      {
+        heading: 'The First Screen Sets the Tone',
+        body: 'Visitors should immediately understand who you help, why it matters, and what they can do next. A focused headline, a credible image, and a visible giving action do more for conversions than a carousel of unrelated messages.',
+      },
+      {
+        heading: 'Remove Friction From the Giving Path',
+        body: 'Every extra field, redirect, and unclear button adds a reason to leave. Keep forms short, offer familiar payment options, and make sure the giving page loads quickly on a mobile connection.',
+      },
+      {
+        heading: 'Measure What Donors Experience',
+        body: 'Review drop-off points, test alternative headlines and button labels, and watch real sessions to see where people hesitate. Small, consistent improvements often outperform a full rebuild.',
+      },
+    ],
+  },
+  {
+    slug: 'four-things-shaping-nonprofit-marketing-fundraising-2023',
+    title: '4 Things That Will Shape Nonprofit Marketing and Fundraising in 2023',
+    category: 'Business Growth',
+    readTime: '5 min read',
+    publishedLabel: 'Trends',
+    excerpt:
+      'From AI-assisted content to privacy-first measurement, nonprofit marketers are adapting to a digital landscape that rewards trust, transparency, and integrated campaigns.',
+    sections: [
+      {
+        heading: '1. AI Becomes an Everyday Assistant',
+        body: 'Teams are using AI to draft, summarize, and test ideas faster, while keeping human judgment for strategy, facts, and donor relationships. The organizations that benefit most treat AI as a tool, not a replacement for authentic storytelling.',
+      },
+      {
+        heading: '2. Privacy Changes Measurement',
+        body: 'Restrictions on third-party tracking are pushing nonprofits toward first-party data, clean analytics setups, and direct relationships with supporters. Accurate measurement now depends on transparent consent and well-structured systems.',
+      },
+      {
+        heading: '3. Integrated Campaigns Beat Isolated Channels',
+        body: 'Direct mail, email, social, and search perform better when they reinforce the same message and follow-up. Coordinated journeys reduce duplication and make every touchpoint easier to attribute.',
+      },
+      {
+        heading: '4. Monthly Giving Keeps Growing',
+        body: 'Recurring donors provide predictable revenue and deeper engagement. Investing in onboarding, impact updates, and retention is often more valuable than chasing only one-time gifts.',
+      },
+    ],
+  },
+  {
+    slug: 'top-client-innovations-2022',
+    title: 'Our Top Client Innovations in 2022',
+    category: 'Digital Marketing',
+    readTime: '4 min read',
+    publishedLabel: 'Client Work',
+    excerpt:
+      'A look back at the ideas that made the biggest difference for clients this year, from smarter donor journeys to campaigns that connected digital and direct mail.',
+    sections: [
+      {
+        heading: 'Rebuilding the Donor Journey',
+        body: 'Several clients simplified their giving paths by reducing form fields, clarifying impact statements, and adding mobile-friendly payment options. The result was a smoother experience for supporters and clearer reporting for internal teams.',
+      },
+      {
+        heading: 'Connecting Direct Mail With Digital',
+        body: 'Integrated campaigns used QR codes, dedicated landing pages, and matched email follow-ups to connect print appeals with online actions. This made response easier to track and gave supporters a consistent experience across channels.',
+      },
+      {
+        heading: 'Testing Small Changes That Compound',
+        body: 'Instead of relying on one large redesign, teams tested headlines, calls to action, and email subject lines in small increments. Over time, those experiments produced meaningful improvements in engagement and conversion.',
+      },
+    ],
+  },
 ];
 
 export function getInsightBySlug(slug) {

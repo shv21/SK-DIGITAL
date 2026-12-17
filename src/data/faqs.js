@@ -2,7 +2,7 @@ export const FAQS = [
   {
     question: 'What services do you offer?',
     answer:
-      'We offer Website Development, App Development, Digital Marketing, Performance Marketing, SEO Services, GEO Optimization, Meta Ads, Google Ads, and Social Media Management tailored to your business goals.',
+      'We offer Website Development, App Development, Digital Marketing, Performance Marketing, SEO Services, GEO Optimization, Meta Ads, Google Ads, and Social Media Management, plus Email Marketing, Content Marketing, Analytics & Reporting, Conversion Rate Optimization, Google Grant, MMS/SMS Marketing, Direct Mail Marketing, and nonprofit fundraising services including Major, Mid-Level, Corporate, and Monthly Giving — all tailored to your business goals.',
   },
   {
     question: 'How can I start a project?',
@@ -37,7 +37,7 @@ export const FAQS = [
   {
     question: 'How does the project pricing work?',
     answer:
-      'Pricing is scoped transparently based on your exact requirements, complexity, and deliverables. Once we understand what you need, you receive a clear breakdown with no hidden charges.',
+      'Pricing is scoped transparently based on your exact requirements, complexity, and deliverables. Our published INR packages start from ₹2,999/month for Content Creation (up to ₹45,000/month for Complete Digital Marketing) and ₹6,000 one-time for a starter website. Once we understand what you need, you receive a clear breakdown with no hidden charges.',
   },
   {
     question: 'Can I contact you through WhatsApp?',

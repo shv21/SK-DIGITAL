@@ -4,46 +4,16 @@ import { ArrowRight, Code2, Database, GitBranch, Globe, Server, Terminal } from 
 import SEO from '../components/SEO';
 import Reveal from '../components/Reveal';
 import ProjectMockup from '../components/ProjectMockup';
+import PackagesSection from '../components/PackagesSection';
+import FaqAccordion from '../components/FaqAccordion';
 import { BRAND_CONFIG } from '../config/brand';
 import { PROJECTS } from '../data/projects';
+import { SERVICES } from '../data/services';
+import { INSIGHTS } from '../data/insights';
+import { FAQS } from '../data/faqs';
 
-const SERVICES_LIST = [
-  {
-    title: 'Website Development',
-    slug: 'website-development',
-    summary: 'Custom business websites, landing pages, and e-commerce storefronts.',
-  },
-  {
-    title: 'App Development',
-    slug: 'app-development',
-    summary: 'Practical web and mobile applications built for everyday workflows.',
-  },
-  {
-    title: 'Digital Marketing',
-    slug: 'digital-marketing',
-    summary: 'Coordinated online marketing aligned with your business goals.',
-  },
-  {
-    title: 'SEO & GEO',
-    slug: 'seo-services',
-    summary: 'Search engine and AI-answer visibility built on clean technical structure.',
-  },
-  {
-    title: 'Google Ads',
-    slug: 'google-ads',
-    summary: 'High-intent search campaigns capturing active buyer enquiries.',
-  },
-  {
-    title: 'Meta Ads',
-    slug: 'meta-ads',
-    summary: 'Targeted Facebook and Instagram campaigns driving WhatsApp conversations.',
-  },
-  {
-    title: 'Social Media Management',
-    slug: 'social-media-management',
-    summary: 'Consistent brand visuals and structured monthly publishing.',
-  },
-];
+// The four most recent insight articles (nonprofit fundraising & strategy).
+const FEATURED_INSIGHTS = INSIGHTS.slice(4);
 
 const WHY_POINTS = [
   {
@@ -105,13 +75,26 @@ const PROCESS_STEPS = [
 export default function HomePage() {
   const prefersReducedMotion = useReducedMotion();
   const selectedProjects = PROJECTS.slice(0, 3);
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
 
   return (
     <>
       <SEO
         title=""
-        description="SK Digital Technologies builds professional websites, applications, and digital marketing solutions for businesses across India."
+        description="SK Digital Technologies builds professional websites, applications, and digital marketing solutions for businesses across India — transparent INR pricing, nonprofit fundraising services, and practical insights."
         path="/"
+        schema={faqSchema}
       />
 
       {/* SECTION A — 50/50 BLACK & EDGE-TO-EDGE PHOTOGRAPH HERO */}
@@ -137,7 +120,7 @@ export default function HomePage() {
               businesses establish their presence and reach more customers.
             </p>
 
-            <div className="pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/contact"
                 className="group inline-flex items-center gap-3 bg-white px-7 py-3.5 text-sm font-bold text-[#090C14] transition-colors hover:bg-[#2563EB] hover:text-white"
@@ -148,6 +131,12 @@ export default function HomePage() {
                   aria-hidden="true"
                 />
               </Link>
+              <a
+                href="#packages"
+                className="inline-flex items-center gap-2 border border-white/25 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10"
+              >
+                View Pricing
+              </a>
             </div>
           </motion.div>
         </div>
@@ -192,17 +181,20 @@ export default function HomePage() {
             </Reveal>
 
             <div className="lg:col-span-7 divide-y divide-slate-200 border-y border-slate-200">
-              {SERVICES_LIST.map((service) => (
+              {SERVICES.map((service) => (
                 <Link
                   key={service.slug}
                   to={`/services/${service.slug}`}
                   className="group flex items-center justify-between gap-6 py-6 transition-colors hover:bg-[#F5F7FB] px-3 -mx-3"
                 >
                   <div className="space-y-1">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      {service.category}
+                    </span>
                     <h3 className="text-xl font-bold text-[#0B1730] group-hover:text-[#2563EB] transition-colors sm:text-2xl">
                       {service.title}
                     </h3>
-                    <p className="text-sm text-slate-600">{service.summary}</p>
+                    <p className="text-sm text-slate-600">{service.shortDescription}</p>
                   </div>
                   <ArrowRight
                     className="h-5 w-5 shrink-0 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-[#2563EB]"
@@ -278,6 +270,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* SECTION D2 — PRICING & PACKAGES (INR) */}
+      <PackagesSection />
 
       {/* SECTION E — OUR WORK: SELECTED PROJECTS */}
       <section className="bg-[#0B1730] py-20 text-white sm:py-28" aria-labelledby="work-heading">
@@ -375,6 +370,95 @@ export default function HomePage() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION F2 — INSIGHTS & JOURNAL */}
+      <section className="bg-white py-20 sm:py-28" aria-labelledby="insights-heading">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-8 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB]">
+                Insights &amp; Journal
+              </span>
+              <h2
+                id="insights-heading"
+                className="mt-3 text-3xl font-extrabold tracking-tight text-[#0B1730] sm:text-5xl"
+              >
+                Ideas for a Digital World.
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate-600">
+                Practical guides on web architecture, search visibility, fundraising, and digital
+                growth for modern businesses and nonprofits.
+              </p>
+            </div>
+            <Link
+              to="/insights"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#2563EB] hover:text-[#0B1730] transition-colors"
+            >
+              View All Insights <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {FEATURED_INSIGHTS.map((article, idx) => (
+              <Reveal key={article.slug} delay={idx * 0.06}>
+                <article className="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-[#F5F7FB] p-6 transition-all hover:-translate-y-0.5 hover:shadow-md">
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-semibold">
+                      <span className="text-[#2563EB]">{article.category}</span>
+                      <span className="text-slate-400">{article.readTime}</span>
+                    </div>
+                    <h3 className="mt-3 text-lg font-extrabold leading-snug tracking-tight text-[#0B1730]">
+                      <Link
+                        to={`/insights/${article.slug}`}
+                        className="hover:text-[#2563EB] transition-colors"
+                      >
+                        {article.title}
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {article.excerpt}
+                    </p>
+                  </div>
+                  <div className="mt-5 border-t border-slate-200 pt-4">
+                    <Link
+                      to={`/insights/${article.slug}`}
+                      className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1730] hover:text-[#2563EB]"
+                    >
+                      Read Article
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION F3 — FREQUENTLY ASKED QUESTIONS */}
+      <section className="bg-[#F5F7FB] py-20 sm:py-28" aria-labelledby="faq-heading">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Reveal className="max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB]">
+              Clarity &amp; Transparency
+            </span>
+            <h2
+              id="faq-heading"
+              className="mt-3 text-3xl font-extrabold tracking-tight text-[#0B1730] sm:text-5xl"
+            >
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              Everything you need to know before starting your website, application, or marketing
+              project.
+            </p>
+          </Reveal>
+
+          <div className="mt-10">
+            <FaqAccordion items={FAQS} headingId="faq-heading" />
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import { Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
 import SEO from '../components/SEO';
 import ContactForm from '../components/ContactForm';
+import SocialLinks from '../components/SocialLinks';
 import { BRAND_CONFIG } from '../config/brand';
 
 export default function ContactPage() {
@@ -86,6 +87,11 @@ export default function ContactPage() {
                       Every enquiry is reviewed personally with a clear next-step reply.
                     </div>
                   </div>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200 bg-[#F5F7FB] p-4">
+                  <div className="text-sm font-bold text-[#0B1730]">Follow SK Digital</div>
+                  <SocialLinks className="mt-3" tone="light" />
                 </div>
               </div>
             </div>

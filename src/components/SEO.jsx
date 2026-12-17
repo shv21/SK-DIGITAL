@@ -71,6 +71,7 @@ export default function SEO({
         '@type': 'Person',
         name: BRAND_CONFIG.ownerName,
       },
+      sameAs: BRAND_CONFIG.socialLinks.map((social) => social.href),
     };
 
     const payload = schema || baseOrgSchema;

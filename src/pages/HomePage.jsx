@@ -8,7 +8,9 @@ import {
   GitBranch,
   Globe,
   Lightbulb,
+  MapPin,
   MessagesSquare,
+  Phone,
   Server,
   ShieldCheck,
   Terminal,
@@ -18,6 +20,7 @@ import Reveal from '../components/Reveal';
 import ProjectMockup from '../components/ProjectMockup';
 import PackagesSection from '../components/PackagesSection';
 import FaqAccordion from '../components/FaqAccordion';
+import SocialLinks from '../components/SocialLinks';
 import { BRAND_CONFIG } from '../config/brand';
 import { PROJECTS } from '../data/projects';
 import { SERVICES } from '../data/services';
@@ -210,12 +213,12 @@ export default function HomePage() {
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.9, ease: 'easeOut' }}
-          className="relative min-h-[380px] overflow-hidden lg:min-h-full"
+          className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-full"
         >
           <img
-            src="/images/hero-workspace.jpg"
-            alt="Modern software and creative workspace"
-            className="animate-hero-zoom h-full w-full object-cover"
+            src="/images/hero-sk-digital.jpg"
+            alt="SK Digital Technologies team collaborating at their office workstations"
+            className="animate-hero-zoom h-full w-full object-cover object-center"
           />
           <div
             className="absolute inset-0 bg-gradient-to-t from-[#090C14]/80 via-[#090C14]/10 to-transparent lg:bg-gradient-to-r lg:from-[#090C14] lg:via-[#090C14]/10 lg:to-transparent"
@@ -692,6 +695,20 @@ export default function HomePage() {
                   <p className="text-base text-slate-300 sm:text-lg">
                     Tell us about your project and let&apos;s discuss how we can help.
                   </p>
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm font-medium text-slate-300">
+                    <a
+                      href={BRAND_CONFIG.phoneHref}
+                      className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                    >
+                      <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                      {BRAND_CONFIG.phoneDisplay}
+                    </a>
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                      {BRAND_CONFIG.location}
+                    </span>
+                  </div>
+                  <SocialLinks className="pt-2" tone="dark" />
                 </div>
 
                 <div className="flex flex-wrap gap-4">

@@ -25,10 +25,15 @@ export const BRAND_CONFIG = {
   logoSrc: '/logo.svg',
   // Set to a real photo path (e.g., '/founder.jpg') when supplied; null shows a clean profile frame
   founderPhotoSrc: null,
-  // Add only verified, real social profile URLs when available
+  // Verified social profiles
   socialLinks: [
-    // { name: 'LinkedIn', href: 'https://linkedin.com/in/...' },
-    // { name: 'Instagram', href: 'https://instagram.com/...' },
+    { name: 'Instagram', href: 'https://www.instagram.com/skdigitaltechnologie/' },
+    {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/profile.php?id=61597370226622',
+    },
+    { name: 'YouTube', href: 'https://www.youtube.com/@SKDigitalTechnologies-u8x' },
   ],
+  liveProjectUrl: 'https://jeevanshailiayurveda.com',
   copyrightYear: 2026,
 };

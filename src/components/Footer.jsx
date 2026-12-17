@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import SocialLinks from './SocialLinks';
 import { BRAND_CONFIG } from '../config/brand';
 
 const FOOTER_SERVICES = [
@@ -38,6 +40,17 @@ export default function Footer() {
                 <Link to="/portfolio" className="hover:text-white transition-colors">
                   Our Work
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={BRAND_CONFIG.liveProjectUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                >
+                  Jeevanshaili Ayurveda
+                  <ArrowUpRight className="h-3 w-3 text-[#F59E0B]" aria-hidden="true" />
+                </a>
               </li>
               <li>
                 <Link to="/services" className="hover:text-white transition-colors">
@@ -105,19 +118,8 @@ export default function Footer() {
                 </a>
               </li>
               <li>{BRAND_CONFIG.location}</li>
-              {BRAND_CONFIG.socialLinks.map((social) => (
-                <li key={social.name}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white transition-colors"
-                  >
-                    {social.name}
-                  </a>
-                </li>
-              ))}
             </ul>
+            <SocialLinks className="pt-1" tone="dark" />
           </div>
         </div>
 

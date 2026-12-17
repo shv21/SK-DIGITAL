@@ -45,7 +45,7 @@ export default function ServiceDetailPage() {
       />
 
       {/* Hero */}
-      <section className="bg-[#0B1730] py-16 text-white sm:py-20">
+      <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/services"

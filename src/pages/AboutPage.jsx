@@ -36,7 +36,7 @@ export default function AboutPage() {
         path="/about"
       />
 
-      <section className="bg-[#0B1730] py-16 text-white sm:py-20">
+      <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">

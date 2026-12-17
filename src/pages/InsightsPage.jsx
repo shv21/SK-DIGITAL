@@ -21,7 +21,7 @@ export default function InsightsPage() {
         path="/insights"
       />
 
-      <section className="bg-[#0B1730] py-16 text-white sm:py-24">
+      <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F59E0B]">
             Insights &amp; Journal

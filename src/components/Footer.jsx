@@ -13,7 +13,11 @@ const FOOTER_SERVICES = [
 
 export default function Footer() {
   return (
-    <footer className="bg-[#090C14] text-slate-400 border-t border-white/10">
+    <footer className="relative border-t border-white/10 bg-[#090C14] text-slate-400">
+      <div
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#2563EB]/60 to-transparent"
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
@@ -67,6 +71,14 @@ export default function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-1.5 font-semibold text-[#F59E0B] hover:text-white transition-colors"
+                >
+                  All Services
+                </Link>
+              </li>
             </ul>
           </div>
 

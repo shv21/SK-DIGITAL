@@ -21,7 +21,7 @@ export default function CaseStudyPage() {
         path={`/portfolio/${project.slug}`}
       />
 
-      <section className="bg-[#0B1730] py-16 text-white sm:py-20">
+      <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/portfolio"

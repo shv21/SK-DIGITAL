@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
 import Reveal from '../components/Reveal';
+import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
 import { INSIGHT_CATEGORIES, INSIGHTS } from '../data/insights';
 
 export default function InsightsPage() {
@@ -22,6 +23,7 @@ export default function InsightsPage() {
       />
 
       <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-24">
+        <ServiceHeroBackdrop slug="page:insights" />
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F59E0B]">
             Insights &amp; Journal

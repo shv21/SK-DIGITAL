@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-re
 import SEO from '../components/SEO';
 import Reveal from '../components/Reveal';
 import ServiceIcon from '../components/ServiceIcon';
+import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
 import PackagesSection from '../components/PackagesSection';
 import { SERVICES } from '../data/services';
 import { BRAND_CONFIG } from '../config/brand';
@@ -17,6 +18,7 @@ export default function ServicesPage() {
       />
 
       <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-24">
+        <ServiceHeroBackdrop slug="all" />
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#F59E0B]">

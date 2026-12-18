@@ -1,4 +1,5 @@
 import SEO from '../components/SEO';
+import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
 import { BRAND_CONFIG } from '../config/brand';
 
 const POLICIES = {
@@ -81,6 +82,7 @@ export default function LegalPage({ type }) {
       <SEO title={policy.title} description={policy.description} path={policy.path} />
 
       <section className="page-hero bg-[#0B1730] py-14 text-white sm:py-16">
+        <ServiceHeroBackdrop slug="page:legal" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-extrabold sm:text-4xl">{policy.title}</h1>
           <p className="mt-2 text-sm text-slate-300">

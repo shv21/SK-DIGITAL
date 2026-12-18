@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import SEO from '../components/SEO';
 import Reveal from '../components/Reveal';
 import ProjectMockup from '../components/ProjectMockup';
+import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
 import { PROJECT_CATEGORIES, PROJECTS } from '../data/projects';
 
 export default function PortfolioPage() {
@@ -23,6 +24,7 @@ export default function PortfolioPage() {
       />
 
       <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-20">
+        <ServiceHeroBackdrop slug="page:portfolio" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">

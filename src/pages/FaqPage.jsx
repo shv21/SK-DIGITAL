@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import SEO from '../components/SEO';
 import FaqAccordion from '../components/FaqAccordion';
+import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
 import { FAQS } from '../data/faqs';
 import { BRAND_CONFIG } from '../config/brand';
 
@@ -29,6 +30,7 @@ export default function FaqPage() {
       />
 
       <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-20">
+        <ServiceHeroBackdrop slug="page:faq" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#F59E0B]">
             Clarity &amp; Transparency

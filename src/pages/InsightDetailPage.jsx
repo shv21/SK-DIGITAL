@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import SEO from '../components/SEO';
+import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
 import NotFoundPage from './NotFoundPage';
 import { getInsightBySlug } from '../data/insights';
 import { BRAND_CONFIG } from '../config/brand';
@@ -23,7 +24,8 @@ export default function InsightDetailPage() {
       />
 
       <article>
-        <header className="bg-[#0B1730] py-16 text-white sm:py-24">
+        <header className="page-hero bg-[#0B1730] py-16 text-white sm:py-24">
+          <ServiceHeroBackdrop slug="page:insights" />
           <div className="mx-auto max-w-4xl px-5 sm:px-8">
             <Link
               to="/insights"

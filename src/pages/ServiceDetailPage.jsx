@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle, ShieldAlert } from 'lucide-react';
 import SEO from '../components/SEO';
 import ServiceIcon from '../components/ServiceIcon';
+import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
 import ProjectMockup from '../components/ProjectMockup';
 import FaqAccordion from '../components/FaqAccordion';
 import NotFoundPage from './NotFoundPage';
@@ -46,6 +47,7 @@ export default function ServiceDetailPage() {
 
       {/* Hero */}
       <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-20">
+        <ServiceHeroBackdrop slug={service.slug} />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/services"

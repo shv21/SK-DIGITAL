@@ -171,6 +171,12 @@ details.faq-item:not([open])::details-content {
   z-index: 1;
 }
 
+.page-hero > .hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
 /* Subtle hero grid pattern */
 .bg-grid-pattern {
   background-image:

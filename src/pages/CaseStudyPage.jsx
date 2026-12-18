@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import SEO from '../components/SEO';
 import ProjectMockup from '../components/ProjectMockup';
+import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
 import NotFoundPage from './NotFoundPage';
 import { getProjectBySlug } from '../data/projects';
 
@@ -22,6 +23,7 @@ export default function CaseStudyPage() {
       />
 
       <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-20">
+        <ServiceHeroBackdrop slug="page:portfolio" />
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/portfolio"

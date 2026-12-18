@@ -7,8 +7,34 @@ const ICONS = {
   YouTube: Youtube,
 };
 
-export default function SocialLinks({ className = '', tone = 'dark' }) {
+export default function SocialLinks({ className = '', tone = 'dark', variant = 'pills' }) {
   const isDark = tone === 'dark';
+
+  if (variant === 'editorial') {
+    return (
+      <div className={`grid grid-cols-2 gap-x-6 gap-y-3 ${className}`}>
+        {BRAND_CONFIG.socialLinks.map((social) => {
+          const Icon = ICONS[social.name] || Instagram;
+          return (
+            <a
+              key={social.name}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${BRAND_CONFIG.brandName} on ${social.name}`}
+              className="group inline-flex items-center gap-2.5 text-sm font-medium text-[#0B1730] transition-colors hover:text-[#2563EB]"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#0B1730]/15 transition-colors group-hover:border-[#2563EB]/40 group-hover:bg-[#2563EB]/5">
+                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              {social.name}
+            </a>
+          );
+        })}
+      </div>
+    );
+  }
+
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       {BRAND_CONFIG.socialLinks.map((social) => {

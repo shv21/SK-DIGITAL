@@ -163,7 +163,7 @@ export default function ContactForm({ defaultService = '' }) {
   };
 
   const inputBaseClass =
-    'w-full rounded-xl border bg-white px-4 py-3 text-base text-[#172033] transition-colors placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25';
+    'w-full rounded-none border-0 border-b border-slate-300 bg-transparent px-0 py-3 text-base text-[#172033] transition-colors placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-0';
 
   const getFieldClass = (name) =>
     `${inputBaseClass} ${
@@ -173,8 +173,8 @@ export default function ContactForm({ defaultService = '' }) {
     }`;
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+    <div>
+      <form onSubmit={handleSubmit} noValidate className="space-y-6">
         {/* Honeypot spam trap — hidden from users and assistive tech */}
         <div className="sr-only" aria-hidden="true">
           <label htmlFor={`${formId}-hp`}>Leave this field blank</label>
@@ -193,7 +193,7 @@ export default function ContactForm({ defaultService = '' }) {
           <div>
             <label
               htmlFor={`${formId}-fullName`}
-              className="mb-1.5 block text-sm font-semibold text-[#0B1730]"
+              className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
             >
               Full Name <span className="text-red-600" aria-hidden="true">*</span>
             </label>
@@ -221,7 +221,7 @@ export default function ContactForm({ defaultService = '' }) {
           <div>
             <label
               htmlFor={`${formId}-businessName`}
-              className="mb-1.5 block text-sm font-semibold text-[#0B1730]"
+              className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
             >
               Business Name <span className="text-xs font-normal text-slate-500">(Optional)</span>
             </label>
@@ -242,7 +242,7 @@ export default function ContactForm({ defaultService = '' }) {
           <div>
             <label
               htmlFor={`${formId}-phone`}
-              className="mb-1.5 block text-sm font-semibold text-[#0B1730]"
+              className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
             >
               Phone / WhatsApp <span className="text-red-600" aria-hidden="true">*</span>
             </label>
@@ -271,7 +271,7 @@ export default function ContactForm({ defaultService = '' }) {
           <div>
             <label
               htmlFor={`${formId}-email`}
-              className="mb-1.5 block text-sm font-semibold text-[#0B1730]"
+              className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
             >
               Email Address <span className="text-red-600" aria-hidden="true">*</span>
             </label>
@@ -303,7 +303,7 @@ export default function ContactForm({ defaultService = '' }) {
           <div>
             <label
               htmlFor={`${formId}-service`}
-              className="mb-1.5 block text-sm font-semibold text-[#0B1730]"
+              className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
             >
               Required Service <span className="text-red-600" aria-hidden="true">*</span>
             </label>
@@ -338,7 +338,7 @@ export default function ContactForm({ defaultService = '' }) {
           <div>
             <label
               htmlFor={`${formId}-budget`}
-              className="mb-1.5 block text-sm font-semibold text-[#0B1730]"
+              className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
             >
               Estimated Budget <span className="text-xs font-normal text-slate-500">(Optional)</span>
             </label>
@@ -411,7 +411,7 @@ export default function ContactForm({ defaultService = '' }) {
         <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
           <button
             type="submit"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1D4ED8]"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#0B1730] px-7 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-[#2563EB]"
           >
             <Send className="h-4 w-4" aria-hidden="true" />
             Send Enquiry on WhatsApp
@@ -421,7 +421,7 @@ export default function ContactForm({ defaultService = '' }) {
             href={BRAND_CONFIG.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0B1730] transition-colors hover:bg-slate-50"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#0B1730] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
           >
             <MessageCircle className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
             WhatsApp Us
@@ -429,7 +429,7 @@ export default function ContactForm({ defaultService = '' }) {
 
           <a
             href={BRAND_CONFIG.phoneHref}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-[#0B1730] transition-colors hover:bg-slate-50"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#0B1730] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
           >
             <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
             Call Now

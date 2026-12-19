@@ -25,7 +25,8 @@ export const BRAND_CONFIG = {
   location: 'Banda, Uttar Pradesh, India',
   serviceArea: 'All India',
   siteUrl: (import.meta.env.VITE_SITE_URL || 'https://skdigitaltechnologies.in').replace(/\/$/, ''),
-  logoSrc: '/logo.svg',
+  logoSrc: '/images/logo-mark.png',
+  logoFullSrc: '/images/logo-full.png',
   // Set to a real photo path (e.g., '/founder.jpg') when supplied; null shows a clean profile frame
   founderPhotoSrc: null,
   // Verified social profiles
@@ -36,6 +37,7 @@ export const BRAND_CONFIG = {
       href: 'https://www.facebook.com/profile.php?id=61597370226622',
     },
     { name: 'YouTube', href: 'https://www.youtube.com/@SKDigitalTechnologies-u8x' },
+    { name: 'LinkedIn', href: 'https://www.linkedin.com/company/sk-digital-technologies/' },
   ],
   liveProjectUrl: 'https://jeevanshailiayurveda.com',
   copyrightYear: 2026,

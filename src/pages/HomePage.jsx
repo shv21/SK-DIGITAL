@@ -21,6 +21,7 @@ import ProjectMockup from '../components/ProjectMockup';
 import PackagesSection from '../components/PackagesSection';
 import FaqAccordion from '../components/FaqAccordion';
 import SocialLinks from '../components/SocialLinks';
+import OurStorySection from '../components/OurStorySection';
 import { BRAND_CONFIG } from '../config/brand';
 import { PROJECTS } from '../data/projects';
 import { SERVICES } from '../data/services';
@@ -375,6 +376,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* SECTION C2 — OUR STORY */}
+      <OurStorySection />
 
       {/* SECTION D — TECHNOLOGIES */}
       <section

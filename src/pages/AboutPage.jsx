@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, MapPin, MessageCircle, User } from 'lucide-re
 import SEO from '../components/SEO';
 import Reveal from '../components/Reveal';
 import ServiceHeroBackdrop from '../components/ServiceHeroBackdrop';
+import OurStorySection from '../components/OurStorySection';
 import { BRAND_CONFIG } from '../config/brand';
 
 const VALUES = [
@@ -143,6 +144,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <OurStorySection variant="page" />
     </>
   );
 }

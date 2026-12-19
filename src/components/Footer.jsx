@@ -30,6 +30,12 @@ export default function Footer() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#F59E0B]">
               {BRAND_CONFIG.tagline}
             </p>
+            <div className="space-y-2 pt-1">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                Follow Us
+              </p>
+              <SocialLinks tone="dark" variant="icons" />
+            </div>
           </div>
 
           {/* Navigation */}
@@ -119,7 +125,6 @@ export default function Footer() {
               </li>
               <li>{BRAND_CONFIG.location}</li>
             </ul>
-            <SocialLinks className="pt-1" tone="dark" />
           </div>
         </div>
 

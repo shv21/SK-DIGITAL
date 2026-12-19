@@ -1,14 +1,42 @@
-import { Instagram, Facebook, Youtube } from 'lucide-react';
+import { Instagram, Facebook, Youtube, Linkedin } from 'lucide-react';
 import { BRAND_CONFIG } from '../config/brand';
 
 const ICONS = {
   Instagram,
   Facebook,
   YouTube: Youtube,
+  LinkedIn: Linkedin,
 };
 
 export default function SocialLinks({ className = '', tone = 'dark', variant = 'pills' }) {
   const isDark = tone === 'dark';
+
+  if (variant === 'icons') {
+    return (
+      <div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
+        {BRAND_CONFIG.socialLinks.map((social) => {
+          const Icon = ICONS[social.name] || Instagram;
+          return (
+            <a
+              key={social.name}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${BRAND_CONFIG.brandName} on ${social.name}`}
+              title={social.name}
+              className={`group inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-300 hover:-translate-y-0.5 ${
+                isDark
+                  ? 'border-white/15 bg-white/5 text-slate-200 hover:border-[#F59E0B] hover:bg-[#F59E0B] hover:text-[#090C14]'
+                  : 'border-slate-200 bg-white text-[#0B1730] shadow-sm hover:border-[#2563EB] hover:bg-[#2563EB] hover:text-white'
+              }`}
+            >
+              <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+            </a>
+          );
+        })}
+      </div>
+    );
+  }
 
   if (variant === 'editorial') {
     return (

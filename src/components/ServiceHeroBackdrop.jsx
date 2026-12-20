@@ -197,26 +197,33 @@ export default function ServiceHeroBackdrop({ slug, imageSrc }) {
         className="hero-backdrop pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
-        <img
-          src={imageSrc}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover object-center brightness-90 saturate-110"
-        />
-        <div className="absolute inset-0 bg-[#0B1730]/60" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1730] via-[#0B1730]/85 to-[#0B1730]/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1730]/90 via-transparent to-[#0B1730]/30" />
+        {/* Slow cinematic pan + zoom, so the photo feels like a muted video loop */}
+        <div className="absolute inset-0">
+          <img
+            src={imageSrc}
+            alt=""
+            className="animate-hero-cinema h-full w-full object-cover object-center saturate-[1.08]"
+          />
+        </div>
+
+        {/* Readability gradient: opaque on the copy side, image stays clear on the right */}
         <div
-          className="absolute right-[6%] top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full blur-[130px]"
-          style={{ backgroundColor: visual.accent, opacity: 0.16 }}
-        />
-        <div
-          className="absolute inset-y-0 right-0 w-[55%] opacity-40"
+          className="absolute inset-0 hidden lg:block"
           style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)',
-            backgroundSize: '22px 22px',
-            maskImage: 'linear-gradient(to left, black, transparent)',
-            WebkitMaskImage: 'linear-gradient(to left, black, transparent)',
+            backgroundImage:
+              'linear-gradient(to right, #0B1730 0%, rgba(11,23,48,0.94) 26%, rgba(11,23,48,0.82) 44%, rgba(11,23,48,0.42) 62%, rgba(11,23,48,0.08) 80%, transparent 100%)',
           }}
+        />
+        <div className="absolute inset-0 bg-[#0B1730]/60 lg:hidden" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1730] to-transparent" />
+
+        {/* Moving light sweep + drifting glow for a live-video feel */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="animate-hero-sheen absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.09] to-transparent" />
+        </div>
+        <div
+          className="animate-hero-glow-drift absolute right-[8%] top-1/2 h-[24rem] w-[24rem] rounded-full blur-[120px]"
+          style={{ backgroundColor: visual.accent }}
         />
       </div>
     );

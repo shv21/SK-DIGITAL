@@ -2,7 +2,7 @@ export const FAQS = [
   {
     question: 'What services do you offer?',
     answer:
-      'We offer Website Development, App Development, Digital Marketing, Performance Marketing, SEO Services, GEO Optimization, Meta Ads, Google Ads, and Social Media Management, plus Email Marketing, Content Marketing, Analytics & Reporting, Conversion Rate Optimization, Google Grant, MMS/SMS Marketing, Direct Mail Marketing, and nonprofit fundraising services including Major, Mid-Level, Corporate, and Monthly Giving — all tailored to your business goals.',
+      'We offer Website Development, App Development, Digital Marketing, Performance Marketing, SEO Services, GEO Optimization, Meta Ads, Google Ads, and Social Media Management, plus Email Marketing, Content Marketing, and Analytics & Reporting — all tailored to your business goals.',
   },
   {
     question: 'How can I start a project?',
@@ -52,7 +52,7 @@ export const FAQS = [
   {
     question: 'What digital marketing services do you offer?',
     answer:
-      'We offer SEO, social media marketing, paid advertising, web design and development, content marketing, email marketing, analytics and reporting, and conversion rate optimization. We also support nonprofit-focused services such as Google Grants, direct mail, and major, mid-level, corporate, and monthly giving programs.',
+      'We offer Website Development, App Development, SEO, GEO Optimization, Performance Marketing, Meta Ads, Google Ads, Social Media Management, Email Marketing, Content Marketing, and Analytics & Reporting. Contact us with your goals and we will recommend the right mix.',
   },
   {
     question: 'How much does digital marketing cost?',

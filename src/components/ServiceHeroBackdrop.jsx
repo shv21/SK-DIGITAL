@@ -120,38 +120,6 @@ const VISUALS = {
     accent: '#2563EB',
     icons: [BarChart3, PieChart, LineChart, Activity, Gauge, TrendingUp],
   },
-  'conversion-rate-optimization': {
-    accent: '#F59E0B',
-    icons: [Gauge, MousePointerClick, FlaskConical, TrendingUp, Target, BarChart3],
-  },
-  'google-grant': {
-    accent: '#F59E0B',
-    icons: [Megaphone, BadgeCheck, Search, HeartHandshake, Globe, TrendingUp],
-  },
-  'mms-sms-marketing': {
-    accent: '#F59E0B',
-    icons: [MessageSquare, Smartphone, Send, Bell, MessageCircle, MousePointerClick],
-  },
-  'direct-mail-marketing': {
-    accent: '#F59E0B',
-    icons: [Send, Mail, MapPin, Inbox, FileText, Users],
-  },
-  'major-giving': {
-    accent: '#F59E0B',
-    icons: [Gift, Award, HandCoins, HeartHandshake, TrendingUp, Users],
-  },
-  'mid-level-giving': {
-    accent: '#F59E0B',
-    icons: [HeartHandshake, Users, TrendingUp, Heart, HandCoins, Gift],
-  },
-  'corporate-giving': {
-    accent: '#F59E0B',
-    icons: [Building2, Handshake, Briefcase, Users, HeartHandshake, Award],
-  },
-  'monthly-giving': {
-    accent: '#F59E0B',
-    icons: [CalendarDays, Repeat, CreditCard, Heart, CalendarCheck, TrendingUp],
-  },
   'page:about': {
     accent: '#2563EB',
     icons: [Users, HeartHandshake, Lightbulb, Code2, MessagesSquare, TrendingUp],

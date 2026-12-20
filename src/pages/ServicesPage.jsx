@@ -13,7 +13,7 @@ export default function ServicesPage() {
     <>
       <SEO
         title="Services"
-        description="Explore Website Development, App Development, Digital Marketing, SEO, GEO Optimization, Meta Ads, Google Ads, Social Media, Email Marketing, Content Marketing, Analytics, CRO, and nonprofit fundraising services."
+        description="Explore Website Development, App Development, Digital Marketing, Performance Marketing, SEO, GEO Optimization, Meta Ads, Google Ads, Social Media Management, Email Marketing, Content Marketing, and Analytics services."
         path="/services"
       />
 

@@ -136,7 +136,7 @@ export default function HomePage() {
     <>
       <SEO
         title=""
-        description="SK Digital Technologies builds professional websites, applications, and digital marketing solutions for businesses across India — transparent INR pricing, nonprofit fundraising services, and practical insights."
+        description="SK Digital Technologies builds professional websites, applications, and digital marketing solutions for businesses across India — transparent INR pricing and practical insights."
         path="/"
         schema={faqSchema}
       />

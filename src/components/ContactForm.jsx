@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { CheckCircle2, MessageCircle, Phone, Send } from 'lucide-react';
+import { CheckCircle2, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { SERVICES } from '../data/services';
 import { BRAND_CONFIG } from '../config/brand';
 
@@ -433,6 +433,14 @@ export default function ContactForm({ defaultService = '' }) {
           >
             <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
             Call Now
+          </a>
+
+          <a
+            href={BRAND_CONFIG.emailHref}
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-[#0B1730] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+          >
+            <Mail className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+            Email Us
           </a>
         </div>
       </form>

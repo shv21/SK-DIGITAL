@@ -74,9 +74,10 @@ async function appendEnquiry(record) {
 }
 
 async function sendNotificationEmail(enquiry) {
-  const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, CONTACT_RECEIVER_EMAIL } =
-    process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_RECEIVER_EMAIL) {
+  const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS } = process.env;
+  const CONTACT_RECEIVER_EMAIL =
+    process.env.CONTACT_RECEIVER_EMAIL || 'skdigitaltechnologies@gmail.com';
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
     return { sent: false, reason: 'SMTP not configured' };
   }
 

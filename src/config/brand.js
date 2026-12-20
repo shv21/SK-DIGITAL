@@ -13,6 +13,10 @@ export const BRAND_CONFIG = {
   tagline: 'Build. Promote. Grow.',
   phoneDisplay: '+91 8840091758',
   phoneHref: 'tel:+918840091758',
+  email: import.meta.env.VITE_CONTACT_EMAIL || 'skdigitaltechnologies@gmail.com',
+  get emailHref() {
+    return `mailto:${this.email}`;
+  },
   whatsappNumber: '918840091758',
   whatsappPrefill:
     'Hi Shubham, I am interested in your digital services. Please share more details.',

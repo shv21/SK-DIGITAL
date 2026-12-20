@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Clock,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -104,7 +105,7 @@ export default function ContactPage() {
     <>
       <SEO
         title="Contact Us"
-        description={`Contact ${BRAND_CONFIG.brandName} (${BRAND_CONFIG.phoneDisplay}) via WhatsApp, phone, or the project enquiry form to discuss your website, app, or digital marketing project.`}
+        description={`Contact ${BRAND_CONFIG.brandName} (${BRAND_CONFIG.phoneDisplay}, ${BRAND_CONFIG.email}) via WhatsApp, phone, email, or the project enquiry form to discuss your website, app, or digital marketing project.`}
         path="/contact"
       />
 
@@ -230,6 +231,28 @@ export default function ContactPage() {
                   </div>
                 </div>
 
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F59E0B]">
+                    Email
+                  </p>
+                  <a
+                    href={BRAND_CONFIG.emailHref}
+                    className="group mt-3 flex items-center justify-between gap-4 border-b border-[#0B1730]/20 pb-3 transition-colors hover:border-[#2563EB]"
+                  >
+                    <span className="break-all font-editorial text-xl text-[#0B1730] transition-colors group-hover:text-[#2563EB] sm:text-2xl">
+                      {BRAND_CONFIG.email}
+                    </span>
+                    <ArrowUpRight
+                      className="h-5 w-5 shrink-0 text-[#0B1730]/60 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#2563EB]"
+                      aria-hidden="true"
+                    />
+                  </a>
+                  <p className="mt-3 inline-flex items-center gap-2 text-xs text-slate-500">
+                    <Mail className="h-3.5 w-3.5 text-[#2563EB]" aria-hidden="true" />
+                    Share your brief by email — we reply personally.
+                  </p>
+                </div>
+
                 <div className="flex items-start gap-3 border-t border-[#0B1730]/10 pt-6">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB]" aria-hidden="true" />
                   <div className="text-sm leading-relaxed text-slate-600">
@@ -310,6 +333,13 @@ export default function ContactPage() {
                   >
                     <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                     Call
+                  </a>
+                  <a
+                    href={BRAND_CONFIG.emailHref}
+                    className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-xs font-bold text-[#0B1730] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    Email
                   </a>
                 </div>
               </div>

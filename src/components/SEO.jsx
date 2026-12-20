@@ -60,6 +60,7 @@ export default function SEO({
       legalName: BRAND_CONFIG.legalBusinessName,
       url: BRAND_CONFIG.siteUrl,
       telephone: BRAND_CONFIG.phoneDisplay,
+      email: BRAND_CONFIG.email,
       areaServed: 'IN',
       address: {
         '@type': 'PostalAddress',

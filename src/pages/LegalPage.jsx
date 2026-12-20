@@ -22,7 +22,7 @@ const POLICIES = {
       },
       {
         heading: '4. Contact for Privacy Requests',
-        body: `If you would like to update or request deletion of your enquiry details, please contact ${BRAND_CONFIG.ownerName} at ${BRAND_CONFIG.phoneDisplay}.`,
+        body: `If you would like to update or request deletion of your enquiry details, please contact ${BRAND_CONFIG.ownerName} at ${BRAND_CONFIG.phoneDisplay} or ${BRAND_CONFIG.email}.`,
       },
     ],
   },
@@ -68,7 +68,7 @@ const POLICIES = {
       },
       {
         heading: '4. Resolution',
-        body: `For any billing or cancellation questions, please reach out directly to ${BRAND_CONFIG.ownerName} at ${BRAND_CONFIG.phoneDisplay} so concerns can be addressed fairly and transparently.`,
+        body: `For any billing or cancellation questions, please reach out directly to ${BRAND_CONFIG.ownerName} at ${BRAND_CONFIG.phoneDisplay} or ${BRAND_CONFIG.email} so concerns can be addressed fairly and transparently.`,
       },
     ],
   },

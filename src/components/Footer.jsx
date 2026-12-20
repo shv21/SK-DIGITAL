@@ -115,6 +115,14 @@ export default function Footer() {
               </li>
               <li>
                 <a
+                  href={BRAND_CONFIG.emailHref}
+                  className="font-medium text-slate-200 transition-colors hover:text-[#F59E0B] break-all"
+                >
+                  {BRAND_CONFIG.email}
+                </a>
+              </li>
+              <li>
+                <a
                   href={BRAND_CONFIG.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"

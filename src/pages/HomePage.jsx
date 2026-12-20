@@ -8,6 +8,7 @@ import {
   GitBranch,
   Globe,
   Lightbulb,
+  Mail,
   MapPin,
   MessagesSquare,
   Phone,
@@ -706,6 +707,13 @@ export default function HomePage() {
                     >
                       <Phone className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
                       {BRAND_CONFIG.phoneDisplay}
+                    </a>
+                    <a
+                      href={BRAND_CONFIG.emailHref}
+                      className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                    >
+                      <Mail className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+                      {BRAND_CONFIG.email}
                     </a>
                     <span className="inline-flex items-center gap-2">
                       <MapPin className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />

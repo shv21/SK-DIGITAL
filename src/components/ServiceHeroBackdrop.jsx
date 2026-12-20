@@ -202,29 +202,24 @@ export default function ServiceHeroBackdrop({ slug, imageSrc }) {
           <img
             src={imageSrc}
             alt=""
-            className="animate-hero-cinema h-full w-full object-cover object-center saturate-[1.08]"
+            className="animate-hero-cinema h-full w-full object-cover object-center"
           />
         </div>
 
-        {/* Readability gradient: opaque on the copy side, image stays clear on the right */}
+        {/* Neutral dark scrim behind the copy only — the photo keeps its true colours */}
         <div
           className="absolute inset-0 hidden lg:block"
           style={{
             backgroundImage:
-              'linear-gradient(to right, #0B1730 0%, rgba(11,23,48,0.94) 26%, rgba(11,23,48,0.82) 44%, rgba(11,23,48,0.42) 62%, rgba(11,23,48,0.08) 80%, transparent 100%)',
+              'linear-gradient(to right, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.58) 24%, rgba(0,0,0,0.38) 44%, rgba(0,0,0,0.12) 62%, transparent 80%)',
           }}
         />
-        <div className="absolute inset-0 bg-[#0B1730]/60 lg:hidden" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B1730] to-transparent" />
+        <div className="absolute inset-0 bg-black/45 lg:hidden" />
 
-        {/* Moving light sweep + drifting glow for a live-video feel */}
+        {/* Moving light sweep for a live-video feel */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="animate-hero-sheen absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.09] to-transparent" />
+          <div className="animate-hero-sheen absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent" />
         </div>
-        <div
-          className="animate-hero-glow-drift absolute right-[8%] top-1/2 h-[24rem] w-[24rem] rounded-full blur-[120px]"
-          style={{ backgroundColor: visual.accent }}
-        />
       </div>
     );
   }

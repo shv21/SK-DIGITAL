@@ -186,10 +186,41 @@ const SLOTS = [
   { top: '78%', right: '14%', size: 64, rotate: 12, opacity: 0.14 },
 ];
 
-export default function ServiceHeroBackdrop({ slug }) {
+export default function ServiceHeroBackdrop({ slug, imageSrc }) {
   const visual = VISUALS[slug] || VISUALS.all;
   const Watermark = visual.icons[0];
   const icons = visual.icons.slice(1);
+
+  if (imageSrc) {
+    return (
+      <div
+        className="hero-backdrop pointer-events-none absolute inset-0 overflow-hidden"
+        aria-hidden="true"
+      >
+        <img
+          src={imageSrc}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-center brightness-90 saturate-110"
+        />
+        <div className="absolute inset-0 bg-[#0B1730]/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B1730] via-[#0B1730]/85 to-[#0B1730]/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1730]/90 via-transparent to-[#0B1730]/30" />
+        <div
+          className="absolute right-[6%] top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full blur-[130px]"
+          style={{ backgroundColor: visual.accent, opacity: 0.16 }}
+        />
+        <div
+          className="absolute inset-y-0 right-0 w-[55%] opacity-40"
+          style={{
+            backgroundImage: 'radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px)',
+            backgroundSize: '22px 22px',
+            maskImage: 'linear-gradient(to left, black, transparent)',
+            WebkitMaskImage: 'linear-gradient(to left, black, transparent)',
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div

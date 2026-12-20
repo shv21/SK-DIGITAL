@@ -7,6 +7,7 @@ import ProjectMockup from '../components/ProjectMockup';
 import FaqAccordion from '../components/FaqAccordion';
 import NotFoundPage from './NotFoundPage';
 import { getServiceBySlug } from '../data/services';
+import { getServiceHeroImage } from '../data/serviceImages';
 import { PROJECTS } from '../data/projects';
 import { BRAND_CONFIG } from '../config/brand';
 
@@ -47,7 +48,10 @@ export default function ServiceDetailPage() {
 
       {/* Hero */}
       <section className="page-hero bg-[#0B1730] py-16 text-white sm:py-20">
-        <ServiceHeroBackdrop slug={service.slug} />
+        <ServiceHeroBackdrop
+          slug={service.slug}
+          imageSrc={getServiceHeroImage(service.slug)}
+        />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/services"

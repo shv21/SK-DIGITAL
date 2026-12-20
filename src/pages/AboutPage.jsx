@@ -23,9 +23,9 @@ const VALUES = [
       'Every website and application is built with clean structure, mobile responsiveness, and attention to usability.',
   },
   {
-    title: 'Transparent Sole-Proprietor Accountability',
+    title: 'Founder-Led Accountability',
     description:
-      'You work directly with Shubham Kumar from the initial consultation through final delivery and ongoing support.',
+      'You work directly with Shubham Kumar, Founder & CEO, from the initial consultation through final delivery and ongoing support.',
   },
 ];
 
@@ -34,7 +34,7 @@ export default function AboutPage() {
     <>
       <SEO
         title="About Us"
-        description={`Learn about ${BRAND_CONFIG.brandName} (${BRAND_CONFIG.legalBusinessName}), founded by ${BRAND_CONFIG.ownerName} in Banda, Uttar Pradesh, serving clients across India.`}
+        description={`Learn about ${BRAND_CONFIG.brandName} (${BRAND_CONFIG.legalBusinessName}), founded by ${BRAND_CONFIG.ownerName}, ${BRAND_CONFIG.ownerRole}, in Banda, Uttar Pradesh, serving clients across India.`}
         path="/about"
       />
 
@@ -64,28 +64,38 @@ export default function AboutPage() {
                 {BRAND_CONFIG.founderPhotoSrc ? (
                   <img
                     src={BRAND_CONFIG.founderPhotoSrc}
-                    alt={BRAND_CONFIG.ownerName}
-                    className="aspect-[4/3] w-full rounded-2xl object-cover"
+                    alt={`${BRAND_CONFIG.ownerName}, ${BRAND_CONFIG.ownerRole} of ${BRAND_CONFIG.brandName}`}
+                    className="aspect-[4/5] w-full rounded-2xl object-cover object-top"
                   />
                 ) : (
-                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#0B1730] to-[#142B52] p-6 text-center text-white">
+                  <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#0B1730] to-[#142B52] p-6 text-center text-white">
                     <div className="flex h-24 w-24 items-center justify-center rounded-full bg-white/10 ring-1 ring-white/20">
                       <User className="h-12 w-12 text-[#F59E0B]" aria-hidden="true" />
                     </div>
                     <div className="mt-4 text-xl font-bold">{BRAND_CONFIG.ownerName}</div>
                     <div className="text-xs font-medium text-blue-200">
-                      {BRAND_CONFIG.businessModel}
+                      {BRAND_CONFIG.ownerRole}
                     </div>
                   </div>
                 )}
 
-                <div className="mt-5 space-y-2 px-1 text-sm text-slate-700">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
-                    <span>{BRAND_CONFIG.location}</span>
+                <div className="mt-5 space-y-3 px-1">
+                  <div>
+                    <div className="text-xl font-extrabold text-[#0B1730]">
+                      {BRAND_CONFIG.ownerName}
+                    </div>
+                    <div className="mt-0.5 inline-flex items-center rounded-full bg-[#0B1730] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F59E0B]">
+                      {BRAND_CONFIG.ownerRole}
+                    </div>
                   </div>
-                  <div className="text-xs text-slate-500">
-                    Service Area: {BRAND_CONFIG.serviceArea}
+                  <div className="space-y-2 border-t border-slate-200 pt-3 text-sm text-slate-700">
+                    <div className="flex items-center gap-2">
+                      <MapPin className="h-4 w-4 text-[#2563EB]" aria-hidden="true" />
+                      <span>{BRAND_CONFIG.location}</span>
+                    </div>
+                    <div className="text-xs text-slate-500">
+                      Service Area: {BRAND_CONFIG.serviceArea}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -96,10 +106,10 @@ export default function AboutPage() {
                 Direct Expertise Without Agency Overhead
               </h2>
               <p className="text-base leading-relaxed text-slate-600">
-                {BRAND_CONFIG.legalBusinessName} (operating under {BRAND_CONFIG.brandName}) is led
-                by {BRAND_CONFIG.ownerName} from Banda, Uttar Pradesh. Rather than operating as a
-                layered agency, projects are handled directly with clear ownership and personal
-                attention.
+                {BRAND_CONFIG.legalBusinessName} (operating under {BRAND_CONFIG.brandName}) was
+                founded and is led by {BRAND_CONFIG.ownerName}, {BRAND_CONFIG.ownerRole}, from
+                Banda, Uttar Pradesh. Rather than operating as a layered agency, projects are
+                handled directly with clear ownership and personal attention.
               </p>
               <p className="text-base leading-relaxed text-slate-600">
                 Our vision is straightforward: help businesses establish a credible digital

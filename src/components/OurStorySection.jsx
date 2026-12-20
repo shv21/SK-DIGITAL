@@ -84,9 +84,10 @@ export default function OurStorySection({ variant = 'home' }) {
                   isPage ? 'text-slate-600' : 'text-slate-300'
                 }`}
               >
-                {BRAND_CONFIG.brandName} is the independent digital practice of{' '}
-                {BRAND_CONFIG.ownerName} — built on the idea that great digital work should be
-                practical, honest, and within reach of every growing business.
+                {BRAND_CONFIG.brandName} is the independent digital practice founded by{' '}
+                {BRAND_CONFIG.ownerName}, {BRAND_CONFIG.ownerRole} — built on the idea that great
+                digital work should be practical, honest, and within reach of every growing
+                business.
               </p>
               <p
                 className={`text-base leading-relaxed ${

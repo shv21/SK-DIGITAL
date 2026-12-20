@@ -71,6 +71,10 @@ export default function SEO({
       founder: {
         '@type': 'Person',
         name: BRAND_CONFIG.ownerName,
+        jobTitle: BRAND_CONFIG.ownerRole,
+        ...(BRAND_CONFIG.founderPhotoSrc
+          ? { image: `${BRAND_CONFIG.siteUrl}${BRAND_CONFIG.founderPhotoSrc}` }
+          : {}),
       },
       sameAs: BRAND_CONFIG.socialLinks.map((social) => social.href),
     };

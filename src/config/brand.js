@@ -9,7 +9,8 @@ export const BRAND_CONFIG = {
   brandName: import.meta.env.VITE_BRAND_NAME || 'SK Digital Technologies',
   legalBusinessName: import.meta.env.VITE_LEGAL_NAME || 'Shubham Kumar Digital Services',
   ownerName: 'Shubham Kumar',
-  businessModel: 'Independent Digital Consultant & Sole Proprietor',
+  ownerRole: 'Founder & CEO',
+  businessModel: 'Founder & CEO',
   tagline: 'Build. Promote. Grow.',
   phoneDisplay: '+91 8840091758',
   phoneHref: 'tel:+918840091758',
@@ -31,8 +32,7 @@ export const BRAND_CONFIG = {
   siteUrl: (import.meta.env.VITE_SITE_URL || 'https://skdigitaltechnologies.in').replace(/\/$/, ''),
   logoSrc: '/images/logo-mark.png',
   logoFullSrc: '/images/logo-full.png',
-  // Set to a real photo path (e.g., '/founder.jpg') when supplied; null shows a clean profile frame
-  founderPhotoSrc: null,
+  founderPhotoSrc: '/images/founder-shubham-kumar.jpg',
   // Verified social profiles
   socialLinks: [
     { name: 'Instagram', href: 'https://www.instagram.com/skdigitaltechnologie/' },
